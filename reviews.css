@@ -1,0 +1,246 @@
+﻿/*    reviews.css - Dedicated CSS for the luxury reviews page   Palette:   Matte Black: #0D0D0D   Carbon Gray: #1A1A1A   Platinum Silver: #E8E8E8   Luxury Gold: #D4AF37   Deep Red: #C62828 */  /* Core Defaults specific to reviews */ :root {   --matte-black: #0D0D0D;   --carbon-gray: #1A1A1A;   --platinum-silver: #E8E8E8;   --luxury-gold: #D4AF37;   --deep-red: #C62828; }  body.reviews-page {   background-color: var(--matte-black);   color: var(--platinum-silver);   overflow-x: hidden; }  /* Glassmorphism Utilities */ .glass-panel-luxury {   background: rgba(26, 26, 26, 0.4);   backdrop-filter: blur(20px);   -webkit-backdrop-filter: blur(20px);   border: 1px solid rgba(255, 255, 255, 0.05);   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);   border-radius: 24px; }  .text-gold { color: var(--luxury-gold); } .text-red { color: var(--deep-red); } .bg-red { background-color: var(--deep-red); }  /* 1. Cinematic Hero */ .hero-reviews {   position: relative;   min-height: 100vh;   display: flex;   align-items: center;   overflow: hidden;   padding: 150px 0 100px; } .hero-reviews-bg {   position: absolute;   inset: 0;   background: url('images/reviews-bg-1.webp') center/cover;   filter: brightness(0.4);   z-index: -2; } .hero-particles {   position: absolute;   inset: 0;   background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);   background-size: 50px 50px;   z-index: -1;   opacity: 0.3; } .hero-reviews h1 {   font-size: clamp(3rem, 6vw, 5.5rem);   line-height: 1.1;   margin-bottom: 20px;   font-family: var(--font-heading);   text-transform: uppercase; } .hero-floating-cards {   position: relative;   height: 500px; } .float-card {   position: absolute;   background: rgba(13, 13, 13, 0.8);   backdrop-filter: blur(15px);   border: 1px solid rgba(255, 255, 255, 0.1);   padding: 20px;   border-radius: 16px;   width: 300px;   animation: float 6s ease-in-out infinite; } .float-card:nth-child(1) { top: 10%; left: 0; animation-delay: 0s; } .float-card:nth-child(2) { top: 40%; right: 10%; animation-delay: -2s; } .float-card:nth-child(3) { bottom: 10%; left: 20%; animation-delay: -4s; }  @keyframes float {   0%, 100% { transform: translateY(0); }   50% { transform: translateY(-20px); } }  /* 2. Dashboard */ .satisfaction-dashboard {   margin-top: -100px;   position: relative;   z-index: 10; } .dashboard-grid {   display: grid;   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));   gap: 30px; } .dashboard-stat {   text-align: center;   padding: 40px 20px; } .stat-value {   font-size: 3rem;   font-weight: 800;   font-family: var(--font-heading);   margin: 15px 0 5px;   background: linear-gradient(90deg, #fff, #888);   -webkit-background-clip: text;   -webkit-text-fill-color: transparent; }  /* 3. Featured Customer Stories */ .featured-story-card {   display: flex;   flex-direction: column;   height: 100%;   transition: all 0.4s ease;   overflow: hidden;   position: relative; } .featured-story-card:hover {   transform: translateY(-10px);   box-shadow: 0 20px 40px rgba(198, 40, 40, 0.15);   border-color: rgba(198, 40, 40, 0.3); } .story-image-wrap {   position: relative;   height: 250px;   overflow: hidden; } .story-image-wrap img {   width: 100%;   height: 100%;   object-fit: cover;   transition: transform 0.6s ease; } .featured-story-card:hover .story-image-wrap img {   transform: scale(1.1); } .verified-badge {   position: absolute;   top: 15px;   right: 15px;   background: rgba(13, 13, 13, 0.8);   padding: 5px 12px;   border-radius: 20px;   font-size: 0.8rem;   display: flex;   align-items: center;   gap: 5px;   color: #fff;   backdrop-filter: blur(5px);   border: 1px solid rgba(255,255,255,0.1); }  /* 4. Video Testimonials Grid */ .video-grid {   display: grid;   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));   gap: 30px;   padding: 20px 0; } .video-card {   width: 100%;   height: 400px;   position: relative;   border-radius: 24px;   overflow: hidden;   cursor: pointer; } .video-card img {   width: 100%;   height: 100%;   object-fit: cover;   transition: 0.6s;   filter: brightness(0.6); } .video-card:hover img {   transform: scale(1.05);   filter: brightness(0.8); } .play-btn {   position: absolute;   top: 50%;   left: 50%;   transform: translate(-50%, -50%);   width: 80px;   height: 80px;   background: rgba(198, 40, 40, 0.9);   border-radius: 50%;   display: flex;   align-items: center;   justify-content: center;   color: white;   font-size: 1.5rem;   transition: 0.3s;   box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.7);   animation: pulse-red 2s infinite; } .video-card:hover .play-btn {   transform: translate(-50%, -50%) scale(1.1); } @keyframes pulse-red {   0% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.7); }   70% { box-shadow: 0 0 0 20px rgba(198, 40, 40, 0); }   100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0); } } .video-info {   position: absolute;   bottom: 0;   left: 0;   width: 100%;   padding: 30px;   background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); }  /* 5. Masonry Gallery */ .masonry-grid {   column-count: 3;   column-gap: 30px; } @media (max-width: 992px) { .masonry-grid { column-count: 2; } } @media (max-width: 576px) { .masonry-grid { column-count: 1; } } .masonry-item {   break-inside: avoid;   margin-bottom: 30px;   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);   position: relative;   z-index: 1; } .masonry-item:hover {   transform: translateY(-10px) scale(1.02);   border-color: rgba(198, 40, 40, 0.5);   box-shadow: 0 20px 40px rgba(198, 40, 40, 0.2);   z-index: 10; } .interaction-bar {   display: flex;   gap: 15px;   margin-top: 15px;   padding-top: 15px;   border-top: 1px solid rgba(255,255,255,0.1);   color: var(--gray);   font-size: 0.9rem; } .interaction-bar span { cursor: pointer; transition: 0.2s; } .interaction-bar span:hover { color: var(--deep-red); }  /* 6. Rating Breakdown */ .rating-bars {   max-width: 600px; } .rating-row {   display: flex;   align-items: center;   margin-bottom: 15px;   gap: 15px; } .rating-label { width: 60px; font-weight: 600; display: flex; align-items: center; gap: 5px; } .progress-bg {   flex-grow: 1;   height: 8px;   background: rgba(255,255,255,0.1);   border-radius: 4px;   overflow: hidden; } .progress-fill {   height: 100%;   background: var(--luxury-gold);   border-radius: 4px;   width: 0;   transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1); } .rating-percent { width: 50px; text-align: right; color: var(--gray); }  /* 7. Timeline */ .journey-track-container {   overflow-x: hidden;   padding: 50px 0; } .journey-track {   display: flex;   gap: 60px;   padding: 0 50px;   min-width: max-content;   align-items: center; } .journey-node {   width: 300px;   text-align: center;   position: relative; } .journey-icon {   width: 80px;   height: 80px;   margin: 0 auto 20px;   background: var(--carbon-gray);   border: 2px solid rgba(255,255,255,0.1);   border-radius: 50%;   display: flex;   align-items: center;   justify-content: center;   font-size: 2rem;   color: var(--white);   transition: 0.4s;   position: relative;   z-index: 2; } .journey-node:hover .journey-icon {   border-color: var(--deep-red);   background: var(--deep-red);   transform: scale(1.1); } .journey-line {   position: absolute;   top: 40px;   left: 50%;   width: calc(100% + 60px);   height: 2px;   background: rgba(255,255,255,0.1);   z-index: 1; } .journey-node:last-child .journey-line { display: none; }  /* 8. Wall of Happiness */ .infinite-wall {   display: flex;   gap: 20px;   width: max-content;   animation: scroll-wall 40s linear infinite; } .wall-photo {   width: 300px;   height: 300px;   border-radius: 12px;   overflow: hidden;   position: relative; } .wall-photo img {   width: 100%;   height: 100%;   object-fit: cover;   transition: 0.4s; } .wall-photo:hover img {   transform: scale(1.1); } .wall-overlay {   position: absolute;   inset: 0;   background: rgba(0,0,0,0.7);   opacity: 0;   display: flex;   flex-direction: column;   justify-content: center;   align-items: center;   padding: 20px;   text-align: center;   transition: 0.4s; } .wall-photo:hover .wall-overlay { opacity: 1; } @keyframes scroll-wall {   to { transform: translateX(calc(-50% - 10px)); } }  /* 9. Social Reviews */ .social-card {   background: var(--carbon-gray);   border-radius: 16px;   padding: 30px;   min-width: 350px;   border: 1px solid rgba(255,255,255,0.05); } .social-header {   display: flex;   justify-content: space-between;   align-items: center;   margin-bottom: 20px; } .social-icon { font-size: 1.5rem; } .social-icon.google { color: #4285F4; } .social-icon.instagram { color: #E1306C; }  /* 10. Forms & Accordion */ .review-form-input {   width: 100%;   background: rgba(0,0,0,0.3);   border: 1px solid rgba(255,255,255,0.1);   padding: 15px 20px;   border-radius: 12px;   color: white;   margin-bottom: 20px;   font-family: inherit;   transition: 0.3s; } .review-form-input:focus {   outline: none;   border-color: var(--deep-red);   background: rgba(0,0,0,0.5); } .faq-item {   border-bottom: 1px solid rgba(255,255,255,0.1);   padding: 20px 0; } .faq-question {   display: flex;   justify-content: space-between;   align-items: center;   cursor: pointer;   font-size: 1.2rem;   font-weight: 600; } .faq-answer {   max-height: 0;   overflow: hidden;   transition: max-height 0.4s ease;   color: var(--gray);   line-height: 1.6; } .faq-item.active .faq-answer {   max-height: 200px;   margin-top: 15px; } .faq-item.active .faq-question i {   transform: rotate(180deg); }  /* Floating Trust Panel */ .trust-dock {   position: fixed;   right: 20px;   top: 50%;   transform: translateY(-50%);   background: rgba(13,13,13,0.8);   backdrop-filter: blur(10px);   border: 1px solid rgba(255,255,255,0.1);   border-radius: 30px;   padding: 15px 10px;   display: flex;   flex-direction: column;   gap: 20px;   z-index: 1000; } .dock-btn {   width: 40px;   height: 40px;   border-radius: 50%;   display: flex;   align-items: center;   justify-content: center;   color: white;   font-size: 1.2rem;   transition: 0.3s;   text-decoration: none; } .dock-btn:hover { background: var(--deep-red); transform: scale(1.1); }  /* Map */ .review-map-container {   height: 500px;   background: url('images/reviews-bg-2.webp') center/cover;   border-radius: 24px;   position: relative;   overflow: hidden;   transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);   box-shadow: 0 10px 30px rgba(0,0,0,0.5); } .review-map-container:hover {   transform: scale(1.02);   box-shadow: 0 20px 50px rgba(198, 40, 40, 0.15); } .map-overlay {   position: absolute;   inset: 0;   background: rgba(13,13,13,0.85);   transition: all 0.5s ease;   pointer-events: none; } .review-map-container:hover .map-overlay {   background: rgba(13,13,13,0.3); } .map-pin {   position: absolute;   width: 15px;   height: 15px;   background: var(--deep-red);   border-radius: 50%;   cursor: pointer;   box-shadow: 0 0 15px var(--deep-red); } .map-pin::after {   content: '';   position: absolute;   inset: -10px;   border: 1px solid var(--deep-red);   border-radius: 50%;   animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; } @keyframes ping {   75%, 100% { transform: scale(2); opacity: 0; } }  /* Sentiment AI */ .sentiment-badge {   padding: 5px 15px;   border-radius: 20px;   font-size: 0.9rem;   background: rgba(255,255,255,0.05);   border: 1px solid rgba(255,255,255,0.1); } .sentiment-badge.positive { color: #4CAF50; border-color: rgba(76,175,80,0.3); }
+
+/* Custom Responsive Grid and Buttons for Reviews Hero */
+.reviews-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-buttons-wrap {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 992px) {
+    .reviews-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    .hero-text-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .hero-text-wrap p {
+        margin: 0 auto 30px !important;
+    }
+    .hero-buttons-wrap {
+        justify-content: center;
+        width: 100%;
+    }
+    .hero-floating-cards {
+        display: none !important; /* Hide floating cards on mobile/tablet for clean visual */
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-buttons-wrap {
+        flex-direction: column;
+        gap: 15px !important;
+    }
+    .hero-buttons-wrap .btn {
+        width: 100%;
+        text-align: center;
+        margin: 0 !important;
+    }
+}
+
+/* Featured Stories Grid and Content Card overrides */
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.story-content-wrap {
+    padding: 30px;
+}
+
+@media (max-width: 768px) {
+    .stories-grid {
+        gap: 20px !important;
+    }
+    .story-content-wrap {
+        padding: 20px !important;
+    }
+    .story-content-wrap p {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 15px !important;
+    }
+}
+
+/* Rating Breakdown & AI Sentiment Grid overrides */
+.dashboard-breakdown-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+@media (max-width: 992px) {
+    .dashboard-breakdown-grid {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+    }
+}
+
+/* Video Grid responsive layout overrides */
+.video-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)) !important;
+    gap: 30px !important;
+    padding: 20px 0 !important;
+}
+
+@media (max-width: 768px) {
+    .video-grid {
+        gap: 20px !important;
+    }
+    .video-card {
+        height: 220px !important; /* Scale height down on mobile for natural landscape aspect ratio */
+    }
+    .play-btn {
+        width: 60px !important;
+        height: 60px !important;
+        font-size: 1.1rem !important;
+    }
+}
+
+/* Mobile overrides for Customer Journey Timeline */
+@media (max-width: 768px) {
+    .journey-track-container {
+        overflow-x: visible !important;
+        padding: 30px 0 !important;
+    }
+    .journey-track {
+        flex-direction: column !important;
+        gap: 50px !important;
+        min-width: auto !important;
+        padding: 0 20px !important;
+        transform: none !important; /* Force override any GSAP horizontal translation */
+    }
+    .journey-node {
+        width: 100% !important;
+        max-width: 320px !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+    }
+    .journey-line {
+        display: none !important; /* Hide horizontal connecting line */
+    }
+    .journey-icon {
+        margin: 0 auto 15px !important;
+    }
+}
+
+/* Mobile overrides for Infinite Scroll Wall of Happiness */
+@media (max-width: 768px) {
+    .infinite-wall {
+        max-width: none !important;
+        width: max-content !important;
+        display: flex !important;
+        flex-direction: row !important; /* Ensure it stays horizontal */
+    }
+    .wall-photo {
+        flex-shrink: 0 !important; /* Prevent collapsing into tiny circles */
+        width: 240px !important; /* Compact size for mobile screen height balance */
+        height: 240px !important;
+    }
+    .wall-photo img {
+        height: 100% !important; /* Override global height: auto reset */
+        object-fit: cover !important;
+    }
+}
+
+/* ========================================
+   Customer Journey Steps Grid (redesigned)
+   ======================================== */
+.journey-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    position: relative;
+}
+.journey-step-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+.journey-step-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,16,46,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 20px;
+}
+.journey-step-card:hover::before { opacity: 1; }
+.journey-step-card:hover {
+    border-color: rgba(200,16,46,0.4);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(200,16,46,0.15);
+}
+.journey-step-number {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(200,16,46,0.15);
+    line-height: 1;
+    margin-bottom: 20px;
+    font-family: var(--font-heading, 'Outfit', sans-serif);
+    transition: color 0.4s ease;
+}
+.journey-step-card:hover .journey-step-number {
+    color: rgba(200,16,46,0.35);
+}
+.journey-step-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--carbon-gray, #1a1a1a);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #fff;
+    margin: 0 auto 20px;
+    transition: all 0.4s ease;
+}
+.journey-step-card:hover .journey-step-icon {
+    background: var(--deep-red, #c8102e);
+    border-color: var(--deep-red, #c8102e);
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(200,16,46,0.4);
+}
+.journey-step-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+}
+.journey-step-desc {
+    font-size: 0.9rem;
+    color: var(--gray, #888);
+    line-height: 1.6;
+    margin: 0;
+}
+@media (max-width: 992px) {
+    .journey-steps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 576px) {
+    .journey-steps-grid { grid-template-columns: 1fr; gap: 20px; }
+    .journey-step-card { padding: 30px 20px; }
+}

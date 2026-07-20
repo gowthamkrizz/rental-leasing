@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Not Found - Budget Cars</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="premium-styles.css">
+    <style>
+        .error-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #0a0a0a;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        .error-content {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            background: rgba(10, 10, 10, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .error-code {
+            font-size: 8rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0;
+            line-height: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        .error-title {
+            font-size: 2.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+        .error-desc {
+            color: #ccc;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: #fff;
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+    <section class="error-section">
+        <div id="canvas-container"></div>
+        <div class="error-content">
+            <h1 class="error-code">404</h1>
+            <h2 class="error-title">Off the Map</h2>
+            <p class="error-desc">The road ends here. The vehicle or page you are looking for has been sold, moved, or doesn't exist.</p>
+            <div class="btn-group">
+                <!-- Back to previous button -->
+                <button onclick="window.history.back()" class="btn btn-outline btn-large magnetic-btn" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; font-weight: bold; cursor: pointer;">
+                    <i class="fa-solid fa-rotate-left"></i> Go Back
+                </button>
+                <!-- Home button -->
+                <a href="index.html" class="btn btn-primary btn-large magnetic-btn" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; font-weight: bold;">
+                    <i class="fa-solid fa-home"></i> Home
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three.js for 3D Car Animation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        // Create a stylish minimalist 3D car body
+        const carGroup = new THREE.Group();
+        
+        const bodyGeo = new THREE.BoxGeometry(4, 1.2, 2);
+        const bodyMat = new THREE.MeshBasicMaterial({ color: 0xE63946, wireframe: true, transparent: true, opacity: 0.8 });
+        const body = new THREE.Mesh(bodyGeo, bodyMat);
+        body.position.y = 0.8;
+        carGroup.add(body);
+
+        const topGeo = new THREE.BoxGeometry(2.2, 0.8, 1.8);
+        const topMat = new THREE.MeshBasicMaterial({ color: 0xff6b6b, wireframe: true, transparent: true, opacity: 0.8 });
+        const top = new THREE.Mesh(topGeo, topMat);
+        top.position.y = 1.8;
+        top.position.x = -0.2;
+        carGroup.add(top);
+
+        // Wheels
+        const wheelGeo = new THREE.CylinderGeometry(0.5, 0.5, 0.4, 16);
+        const wheelMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.5 });
+        
+        const wheels = [];
+        const wPos = [[1.2, 0.5, 1.1], [-1.2, 0.5, 1.1], [1.2, 0.5, -1.1], [-1.2, 0.5, -1.1]];
+        
+        wPos.forEach(p => {
+            const w = new THREE.Mesh(wheelGeo, wheelMat);
+            w.rotation.x = Math.PI / 2;
+            w.position.set(p[0], p[1], p[2]);
+            carGroup.add(w);
+            wheels.push(w);
+        });
+
+        scene.add(carGroup);
+        camera.position.z = 6;
+        camera.position.y = 3;
+        camera.lookAt(0, 0, 0);
+
+        let time = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.01;
+            
+            // Spin the car slowly
+            carGroup.rotation.y += 0.005;
+            
+            // Hover effect
+            carGroup.position.y = Math.sin(time * 2) * 0.2;
+            
+            // Spin wheels
+            wheels.forEach(w => w.rotation.y += 0.05);
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
+

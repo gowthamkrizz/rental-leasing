@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html> <html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>About Us | Budget Cars - Luxury Automotive</title>     <meta name="description" content="Driven by Passion. Built on Trust. Learn about our luxury dealership.">          <!-- Google Fonts -->     <link rel="preconnect" href="https://fonts.googleapis.com">     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">          <!-- Icons -->     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">          <!-- AOS CSS -->     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">          <!-- Custom CSS -->     <link rel="stylesheet" href="styles.css">     <link rel="stylesheet" href="premium-styles.css"> <style>
+/* ABOUT PAGE HERO - MOBILE FIX */
+@media screen and (max-width: 768px) {
+
+    /* Hero section: auto height, centred */
+    .about-hero {
+        height: auto !important;
+        min-height: 100svh !important;
+        padding: 90px 20px 50px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+    }
+
+    /* Content container */
+    .about-hero-content {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        gap: 0 !important;
+    }
+
+    /* Left text split: full width, centred */
+    .hero-text-split {
+        width: 100% !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 18px !important;
+    }
+
+    /* Heading: properly sized, no overflow */
+    .hero-text-split h1,
+    .split-text-reveal {
+        font-size: 2.3rem !important;
+        line-height: 1.15 !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+    }
+
+    /* Subtitle */
+    .hero-subtitle {
+        font-size: 0.9rem !important;
+        line-height: 1.65 !important;
+        text-align: center !important;
+        color: #bbb !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Buttons: stacked vertically, centred */
+    .hero-cta-group {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    .hero-cta-group .btn {
+        width: 100% !important;
+        max-width: 280px !important;
+        text-align: center !important;
+        padding: 14px 20px !important;
+        font-size: 0.82rem !important;
+        letter-spacing: 1.5px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Hide right side (image/floating panel) */
+    .hero-image-split,
+    .about-hero-right,
+    .hero-right {
+        display: none !important;
+    }
+
+    /* Stats row below if present */
+    .hero-stats-row,
+    .about-hero-stats {
+        display: flex !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 15px !important;
+        width: 100% !important;
+        margin-top: 20px !important;
+    }
+    .hero-stat-item {
+        text-align: center !important;
+        flex: 1 !important;
+        min-width: 80px !important;
+    }
+    .hero-stat-item .stat-number {
+        font-size: 1.5rem !important;
+        font-weight: 800 !important;
+    }
+    .hero-stat-item .stat-label {
+        font-size: 0.7rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+        color: #aaa !important;
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator,
+    .hero-scroll {
+        display: none !important;
+    }
+}
+</style>
+<style>
+/* ABOUT PAGE - ALL SECTIONS MOBILE FIX */
+@media screen and (max-width: 768px) {
+
+    /* ---- SUCCESS STORIES ---- */
+    .success-stories-section {
+        padding: 50px 15px !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+    .success-stories-section .container {
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .success-stories-section .section-header h2 {
+        font-size: 1.8rem !important;
+        text-align: center !important;
+        margin-bottom: 30px !important;
+    }
+
+    /* Carousel: stack cards vertically */
+    .success-stories-section .reviews-carousel {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 20px !important;
+        overflow-x: hidden !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding-bottom: 0 !important;
+    }
+
+    /* Each review card: full width, no fixed min-width */
+    .success-stories-section .review-glass-card {
+        min-width: unset !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 22px 18px !important;
+        border-radius: 16px !important;
+        text-align: left !important;
+    }
+
+    /* Stars */
+    .success-stories-section .stars {
+        font-size: 0.9rem !important;
+        margin-bottom: 12px !important;
+    }
+
+    /* Quote text */
+    .success-stories-section .review-glass-card p,
+    .success-stories-section blockquote {
+        font-size: 0.9rem !important;
+        line-height: 1.65 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        width: 100% !important;
+        margin-bottom: 16px !important;
+    }
+
+    /* Reviewer row: avatar + name/role */
+    .success-stories-section .reviewer-info,
+    .success-stories-section .review-author,
+    .success-stories-section > div[style*="display: flex"] {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-top: 16px !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+    }
+    .success-stories-section img {
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 50% !important;
+        object-fit: cover !important;
+        flex-shrink: 0 !important;
+    }
+    .success-stories-section h5,
+    .success-stories-section strong {
+        font-size: 0.88rem !important;
+        font-weight: 700 !important;
+        display: block !important;
+    }
+    .success-stories-section span {
+        font-size: 0.78rem !important;
+        color: #aaa !important;
+    }
+
+    /* ---- ANY OTHER ABOUT PAGE SECTIONS ---- */
+
+    /* General section fix */
+    .about-hero ~ section,
+    section.section-premium {
+        padding: 50px 15px !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* All containers */
+    section .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* All grids ? single column */
+    .team-grid,
+    .values-grid,
+    .stats-grid,
+    .milestones-grid,
+    .awards-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        width: 100% !important;
+    }
+
+    /* 2-col grids (team, values) */
+    .about-team-grid,
+    .core-values-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 15px !important;
+        width: 100% !important;
+    }
+
+    /* Section headers */
+    .section-header h2,
+    h2.title {
+        font-size: 1.8rem !important;
+        text-align: center !important;
+    }
+    .section-header p {
+        font-size: 0.9rem !important;
+        text-align: center !important;
+        max-width: 100% !important;
+    }
+
+    /* Cards */
+    .team-card,
+    .value-card,
+    .stat-card,
+    .milestone-card {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 20px 15px !important;
+        text-align: center !important;
+    }
+
+    /* Buttons */
+    .btn {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+</style>
+</head> <body class="dark-theme about-page">          <!-- Navbar -->     <header class="header" id="header">         <div class="container header-container">             <a href="#" class="logo">                 <img src="redlogo.webp" alt="Budget Cars Logo" style="height: 40px;">             </a>             <nav class="navbar" id="navbar">                 <ul class="nav-links">                     <li><a href="index.html">Home</a></li>                     <li><a href="inventory.html">Inventory</a></li>                     <li><a href="services.html">Services</a></li>                     <li><a href="about.html" class="active">About Us</a></li>                     <li><a href="reviews.html">Reviews</a></li>                 </ul>                 <div class="header-actions">                     <a href="login.html" class="btn btn-primary" style="margin-right: 10px;">Login</a>                 </div>             </nav>             <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">                 <i class="fa-solid fa-bars"></i>             </button>         </div>     </header>      <!-- 1. Cinematic Hero Section -->     <section class="about-hero">         <div class="about-hero-bg">             <img src="images/unique_img_1.webp" alt="Luxury Showroom Background" class="parallax-bg">             <div class="hero-overlay"></div>             <div class="particles-container" id="particles"></div>         </div>         <div class="container about-hero-content">             <div class="hero-text-split" data-aos="fade-right">                 <h1 class="split-text-reveal">Driven by Passion.<br><span class="text-gradient">Built on Trust.</span></h1>                 <p class="hero-subtitle">Budget Cars has redefined the premium automotive experience. We deliver uncompromising luxury, transparent pricing, and world-class service to clients worldwide.</p>                 <div class="hero-cta-group">                     <a href="404.html" class="btn btn-primary btn-glow">Explore Inventory</a>                     <a href="404.html" class="btn btn-outline">Meet Our Team</a>                 </div>             </div>             <div class="hero-cards-float" data-aos="fade-left">                 <div class="floating-stat-card glass-panel up-down-anim">                     <i class="material-icons text-primary">verified</i>                     <div>                         <h4>10+ Years</h4>                         <p>Industry Excellence</p>                     </div>                 </div>                 <div class="floating-stat-card glass-panel up-down-anim-delayed">                     <i class="material-icons text-primary">emoji_events</i>                     <div>                         <h4>Top Dealer</h4>                         <p>2025 National Award</p>                     </div>                 </div>             </div>         </div>         <div class="scroll-indicator">             <div class="mouse"></div>             <p>Scroll to Explore</p>         </div>     </section>      <!-- 2. Our Story Timeline (Horizontal) -->     <section class="story-timeline-section" id="story">         <div class="container text-center">             <div class="section-header">                 <h2 class="title" data-aos="fade-up">Our <span class="text-gradient">Legacy</span></h2>                 <p data-aos="fade-up" data-aos-delay="100">A timeline of automotive excellence.</p>             </div>         </div>         <div class="horizontal-scroll-container">             <div class="horizontal-timeline-track" id="timelineTrack">                 <div class="timeline-node">                     <div class="node-year text-gradient">2010</div>                     <div class="node-card glass-panel">                         <img src="images/legacy_2010.webp" alt="Founded">                         <h4>Founded</h4>                         <p>Started as a humble premium boutique.</p>                     </div>                 </div>                 <div class="timeline-node">                     <div class="node-year text-gradient">2014</div>                     <div class="node-card glass-panel">                         <img src="images/legacy_2014.webp" alt="First Showroom">                         <h4>First Major Showroom</h4>                         <p>Expanded to our flagship 50,000 sq ft location.</p>                     </div>                 </div>                 <div class="timeline-node">                     <div class="node-year text-gradient">2018</div>                     <div class="node-card glass-panel">                         <img src="images/legacy_2018.webp" alt="1000 Cars">                         <h4>1,000 Cars Sold</h4>                         <p>Reached a massive milestone in customer trust.</p>                     </div>                 </div>                 <div class="timeline-node">                     <div class="node-year text-gradient">2022</div>                     <div class="node-card glass-panel">                         <img src="images/legacy_2022.webp" alt="Luxury Partnerships">                         <h4>Luxury Partnerships</h4>                         <p>Became certified partners for top German brands.</p>                     </div>                 </div>                 <div class="timeline-node">                     <div class="node-year text-gradient">2026</div>                     <div class="node-card glass-panel">                         <img src="images/legacy_2026.webp" alt="Today">                         <h4>Global Reach</h4>                         <p>Delivering premium vehicles nationwide.</p>                     </div>                 </div>             </div>         </div>     </section>      <!-- 3. Brand Philosophy -->     <section class="philosophy-section">         <div class="container">             <div class="section-header text-center">                 <h2 class="title" data-aos="fade-up">Brand <span class="text-gradient">Philosophy</span></h2>             </div>             <div class="philosophy-grid">                 <div class="philosophy-card glass-panel" data-aos="fade-up">                     <div class="border-sweep"></div>                     <i class="material-icons text-primary" style="font-size: 3rem;">favorite</i>                     <h3>Passion</h3>                     <p>Delivering exceptional vehicles with uncompromising quality and an obsessive eye for detail.</p>                 </div>                 <div class="philosophy-card glass-panel" data-aos="fade-up" data-aos-delay="100">                     <div class="border-sweep"></div>                     <i class="material-icons text-primary" style="font-size: 3rem;">handshake</i>                     <h3>Trust</h3>                     <p>Transparent pricing, honest history reports, and long-term customer relationships.</p>                 </div>                 <div class="philosophy-card glass-panel" data-aos="fade-up" data-aos-delay="200">                     <div class="border-sweep"></div>                     <i class="material-icons text-primary" style="font-size: 3rem;">workspace_premium</i>                     <h3>Excellence</h3>                     <p>Providing white-glove, premium service before, during, and years after every purchase.</p>                 </div>             </div>         </div>     </section>      <!-- 4. Why Customers Choose Us -->     <section class="why-choose-us-section" style="padding: 100px 0; background: #0a0a0a;">         <div class="container">             <div class="section-header text-center">                 <h2 class="title" data-aos="fade-up">Why Customers <span class="text-gradient">Choose Us</span></h2>             </div>             <div class="asymmetric-features-grid">                 <!-- Box 1 -->                 <div class="feature-image-tile" data-aos="zoom-in" style="background: linear-gradient(135deg, rgba(230,57,70,0.08) 0%, rgba(10,10,10,0.95) 100%);">                     <div class="tile-overlay-anim"></div>                     <div class="tile-content-anim">                         <i class="material-icons text-primary" style="font-size: 2.5rem; margin-bottom: 15px;">verified_user</i>                         <h4>Certified Pre-Owned</h4>                         <p>Every vehicle passes a rigorous 150+ point inspection.</p>                     </div>                 </div>                 <!-- Box 2 -->                 <div class="feature-image-tile" data-aos="zoom-in" data-aos-delay="100" style="background: linear-gradient(135deg, rgba(230,57,70,0.08) 0%, rgba(10,10,10,0.95) 100%);">                     <div class="tile-overlay-anim"></div>                     <div class="tile-content-anim">                         <i class="material-icons text-primary" style="font-size: 2.5rem; margin-bottom: 15px;">request_quote</i>                         <h4>Transparent Pricing</h4>                         <p>No hidden fees. The price you see is the price you pay.</p>                     </div>                 </div>                 <!-- Box 3 -->                 <div class="feature-image-tile" data-aos="zoom-in" data-aos-delay="200" style="background: linear-gradient(135deg, rgba(230,57,70,0.08) 0%, rgba(10,10,10,0.95) 100%);">                     <div class="tile-overlay-anim"></div>                     <div class="tile-content-anim">                         <i class="material-icons text-primary" style="font-size: 2.5rem; margin-bottom: 15px;">flight_takeoff</i>                         <h4>Nationwide Delivery</h4>                         <p>We transport your luxury vehicle directly to your driveway.</p>                     </div>                 </div>                 <!-- Box 4 -->                 <div class="feature-image-tile" data-aos="zoom-in" data-aos-delay="300" style="background: linear-gradient(135deg, rgba(230,57,70,0.08) 0%, rgba(10,10,10,0.95) 100%);">                     <div class="tile-overlay-anim"></div>                     <div class="tile-content-anim">                         <i class="material-icons text-primary" style="font-size: 2.5rem; margin-bottom: 15px;">support_agent</i>                         <h4>24/7 Assistance</h4>                         <p>Round-the-clock support for our VIP customers.</p>                     </div>                 </div>                 <!-- Box 5 -->                 <div class="feature-image-tile" data-aos="zoom-in" style="background: linear-gradient(135deg, rgba(230,57,70,0.08) 0%, rgba(10,10,10,0.95) 100%);">                     <div class="tile-overlay-anim"></div>                     <div class="tile-content-anim">                         <i class="material-icons text-primary" style="font-size: 2.5rem; margin-bottom: 15px;">account_balance</i>                         <h4>Easy Financing</h4>                         <p>Tailored premium leasing and financing options.</p>                     </div>                 </div>                 <!-- Box 6 -->                 <div class="feature-image-tile" data-aos="zoom-in" data-aos-delay="100" style="background: linear-gradient(135deg, rgba(230,57,70,0.08) 0%, rgba(10,10,10,0.95) 100%);">                     <div class="tile-overlay-anim"></div>                     <div class="tile-content-anim">                         <i class="material-icons text-primary" style="font-size: 2.5rem; margin-bottom: 15px;">diamond</i>                         <h4>Luxury Upgrades</h4>                         <p>Customize your vehicle with premium aftermarket modifications.</p>                     </div>                 </div>                 <!-- Box 7 -->                 <div class="feature-image-tile" data-aos="zoom-in" data-aos-delay="200" style="background: linear-gradient(135deg, rgba(230,57,70,0.08) 0%, rgba(10,10,10,0.95) 100%);">                     <div class="tile-overlay-anim"></div>                     <div class="tile-content-anim">                         <i class="material-icons text-primary" style="font-size: 2.5rem; margin-bottom: 15px;">handyman</i>                         <h4>Expert Maintenance</h4>                         <p>State-of-the-art service centers for lifelong care.</p>                     </div>                 </div>                 <!-- Box 8 -->                 <div class="feature-image-tile" data-aos="zoom-in" data-aos-delay="300" style="background: linear-gradient(135deg, rgba(230,57,70,0.08) 0%, rgba(10,10,10,0.95) 100%);">                     <div class="tile-overlay-anim"></div>                     <div class="tile-content-anim">                         <i class="material-icons text-primary" style="font-size: 2.5rem; margin-bottom: 15px;">language</i>                         <h4>Global Network</h4>                         <p>We source rare and exclusive vehicles from around the globe.</p>                     </div>                 </div>             </div>         </div>     </section>      <!-- 5. Company Statistics (Animated Counters) -->     <section class="stats-section" style="padding: 100px 0; background: linear-gradient(180deg, #0a0a0a 0%, #141414 100%);">         <div class="container">             <div class="stats-grid">                 <div class="stat-circle" data-aos="zoom-in">                     <div class="circle-progress">                         <span class="counter" data-target="5000">0</span>+                     </div>                     <h4>Vehicles Sold</h4>                 </div>                 <div class="stat-circle" data-aos="zoom-in" data-aos-delay="100">                     <div class="circle-progress">                         <span class="counter" data-target="15">0</span>+                     </div>                     <h4>Years Experience</h4>                 </div>                 <div class="stat-circle" data-aos="zoom-in" data-aos-delay="200">                     <div class="circle-progress">                         <span class="counter" data-target="24">0</span>                     </div>                     <h4>Partner Brands</h4>                 </div>                 <div class="stat-circle" data-aos="zoom-in" data-aos-delay="300">                     <div class="circle-progress">                         <span class="counter" data-target="99">0</span>%                     </div>                     <h4>Customer Satisfaction</h4>                 </div>             </div>         </div>     </section>      <!-- 6. Meet Our Leadership -->     <section class="leadership-section" id="leadership" style="padding: 100px 0;">         <div class="container text-center">             <div class="section-header">                 <h2 class="title" data-aos="fade-up">Meet Our <span class="text-gradient">Leadership</span></h2>                 <p data-aos="fade-up" data-aos-delay="100">The visionaries behind the wheel.</p>             </div>             <div class="leadership-grid">                 <div class="leader-card glass-panel tilt-card" data-aos="fade-up">                     <div class="leader-img-wrapper">                         <img src="images/leader_sterling.webp" alt="CEO">                         <div class="leader-socials">                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>                         </div>                     </div>                     <h3>Michael Sterling</h3>                     <h5 class="text-primary">Chief Executive Officer</h5>                     <p>20+ years of premium automotive experience, leading our global expansion.</p>                 </div>                 <div class="leader-card glass-panel tilt-card" data-aos="fade-up" data-aos-delay="100">                     <div class="leader-img-wrapper">                         <img src="images/leader_jenkins.webp" alt="COO">                         <div class="leader-socials">                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>                         </div>                     </div>                     <h3>Sarah Jenkins</h3>                     <h5 class="text-primary">Chief Operations Officer</h5>                     <p>Ensuring flawless logistics and white-glove delivery standards.</p>                 </div>                 <div class="leader-card glass-panel tilt-card" data-aos="fade-up" data-aos-delay="200">                     <div class="leader-img-wrapper">                         <img src="images/leader_chen.webp" alt="Head of Sales">                         <div class="leader-socials">                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>                         </div>                     </div>                     <h3>David Chen</h3>                     <h5 class="text-primary">Head of Luxury Sales</h5>                     <p>Mastering client relationships and personalized procurement.</p>                 </div>             </div>         </div>     </section>      <!-- 7. Luxury Showroom Experience -->     <section class="showroom-gallery-section" id="showroom-gallery" style="padding: 100px 0; background: #050505; overflow: hidden;">         <div class="container text-center">             <div class="section-header">                 <h2 class="title" data-aos="fade-up">The <span class="text-gradient">Showroom</span> Experience</h2>             </div>         </div>         <div class="gallery-track-container" id="galleryTrackContainer">             <div class="gallery-track" id="galleryTrack">                 <div class="gallery-item">                     <img src="images/unique_img_10.webp" alt="Showroom">                     <div class="gallery-caption">Premium Displays</div>                 </div>                 <div class="gallery-item">                     <img src="images/unique_img_11.webp" alt="Delivery">                     <div class="gallery-caption">Vehicle Delivery</div>                 </div>                 <div class="gallery-item">                     <img src="images/unique_img_12.webp" alt="Service Center">                     <div class="gallery-caption">State-of-the-art Service</div>                 </div>                 <div class="gallery-item">                     <img src="images/unique_img_13.webp" alt="Lounge">                     <div class="gallery-caption">VIP Customer Lounge</div>                 </div>             </div>         </div>     </section>      <!-- 8. Our Process -->     <section class="process-section" style="padding: 100px 0;">         <div class="container">             <div class="section-header text-center">                 <h2 class="title" data-aos="fade-up">The Buying <span class="text-gradient">Process</span></h2>             </div>             <div class="process-vertical-timeline">                 <div class="process-step" data-aos="fade-right">                     <div class="step-icon"><i class="material-icons">forum</i></div>                     <div class="step-content glass-panel">                         <h3>1. Consultation</h3>                         <p>We discuss your lifestyle, preferences, and specific requirements to find the perfect match.</p>                     </div>                 </div>                 <div class="process-step" data-aos="fade-left">                     <div class="step-icon"><i class="material-icons">directions_car</i></div>                     <div class="step-content glass-panel">                         <h3>2. Vehicle Selection & Test Drive</h3>                         <p>Browse our curated inventory and experience your selected vehicle on the road.</p>                     </div>                 </div>                 <div class="process-step" data-aos="fade-right">                     <div class="step-icon"><i class="material-icons">account_balance</i></div>                     <div class="step-content glass-panel">                         <h3>3. Financing & Documentation</h3>                         <p>Seamless, digital-first paperwork with competitive luxury financing options.</p>                     </div>                 </div>                 <div class="process-step" data-aos="fade-left">                     <div class="step-icon"><i class="material-icons">celebration</i></div>                     <div class="step-content glass-panel">                         <h3>4. White-Glove Delivery</h3>                         <p>Receive your detailed, ceramic-coated vehicle at our showroom or your driveway.</p>                     </div>                 </div>             </div>         </div>     </section>      <!-- 9. Awards & Certifications -->     <section class="awards-section" style="padding: 100px 0; background: #141414;">         <div class="container text-center">             <div class="section-header">                 <h2 class="title" data-aos="fade-up">Awards & <span class="text-gradient">Certifications</span></h2>             </div>             <div class="awards-grid">                 <div class="award-card" data-aos="zoom-in">                     <div class="metallic-border"></div>                     <i class="material-icons text-primary" style="font-size: 3rem;">workspace_premium</i>                     <h4>Dealer Excellence 2025</h4>                     <p>Awarded for outstanding customer satisfaction.</p>                 </div>                 <div class="award-card" data-aos="zoom-in" data-aos-delay="100">                     <div class="metallic-border"></div>                     <i class="material-icons text-primary" style="font-size: 3rem;">star</i>                     <h4>5-Star Trust Pilot</h4>                     <p>Consistent top-tier ratings globally.</p>                 </div>                 <div class="award-card" data-aos="zoom-in" data-aos-delay="200">                     <div class="metallic-border"></div>                     <i class="material-icons text-primary" style="font-size: 3rem;">verified</i>                     <h4>OEM Certified</h4>                     <p>Authorized service partner for top brands.</p>                 </div>             </div>         </div>     </section>      <!-- 10. Customer Success Stories -->     <section class="success-stories-section" style="padding: 100px 0;">         <div class="container text-center">             <div class="section-header">                 <h2 class="title" data-aos="fade-up">Success <span class="text-gradient">Stories</span></h2>             </div>             <div class="reviews-carousel" style="display: flex; gap: 30px; justify-content: center; overflow-x: auto; padding-bottom: 20px;">                 <div class="review-glass-card" style="min-width: 350px; text-align: left;" data-aos="fade-up">                     <div class="stars text-primary"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>                     <p class="review-text">"The easiest car buying experience of my life. The team at Budget Cars truly understands luxury service."</p>                     <div class="reviewer-info">                         <img src="images/reviewer_james.webp" alt="Reviewer">                         <div>                             <h4>James R.</h4>                             <span class="car-model">Purchased: Porsche 911</span>                         </div>                     </div>                 </div>                 <div class="review-glass-card" style="min-width: 350px; text-align: left;" data-aos="fade-up" data-aos-delay="100">                     <div class="stars text-primary"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>                     <p class="review-text">"Their nationwide delivery was flawless. The car arrived pristine and exactly as described in the digital report."</p>                     <div class="reviewer-info">                         <img src="images/reviewer_elena.webp" alt="Reviewer">                         <div>                             <h4>Elena M.</h4>                             <span class="car-model">Purchased: Range Rover</span>                         </div>                     </div>                 </div>             </div>         </div>     </section>      <!-- 11. Trusted Brand Partners -->     <section class="brand-partners-section" style="padding: 60px 0; background: #050505; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); overflow: hidden;">         <div class="marquee-container">             <div class="marquee-track">                 <span class="marquee-item">MERCEDES-BENZ</span>                 <span class="marquee-item">BMW</span>                 <span class="marquee-item">AUDI</span>                 <span class="marquee-item">PORSCHE</span>                 <span class="marquee-item">LEXUS</span>                 <span class="marquee-item">VOLVO</span>                 <span class="marquee-item">LAND ROVER</span>                 <span class="marquee-item">JAGUAR</span>                 <span class="marquee-item">TESLA</span>                 <!-- Duplicate for infinite scroll -->                 <span class="marquee-item">MERCEDES-BENZ</span>                 <span class="marquee-item">BMW</span>                 <span class="marquee-item">AUDI</span>                 <span class="marquee-item">PORSCHE</span>                 <span class="marquee-item">LEXUS</span>                 <span class="marquee-item">VOLVO</span>                 <span class="marquee-item">LAND ROVER</span>                 <span class="marquee-item">JAGUAR</span>                 <span class="marquee-item">TESLA</span>             </div>         </div>     </section>      <!-- 12. Join Our Journey (Final CTA) -->     <section class="final-cta-section" style="position: relative; padding: 150px 0; text-align: center; overflow: hidden;">         <div class="cta-bg" style="position: absolute; inset: 0; background: url('images/unique_img_24.webp') center/cover; opacity: 0.3; z-index: 0;"></div>         <div class="cta-overlay" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,10,1) 0%, rgba(10,10,10,0.6) 100%); z-index: 1;"></div>                  <div class="container" style="position: relative; z-index: 2;">             <h2 class="title" style="font-size: 3.5rem; margin-bottom: 20px;" data-aos="zoom-in">Your Next Luxury Drive <span class="text-gradient">Starts Here</span></h2>             <p style="font-size: 1.2rem; color: #ddd; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;" data-aos="fade-up" data-aos-delay="100">Experience the pinnacle of automotive excellence today.</p>             <div data-aos="fade-up" data-aos-delay="200">                 <a href="404.html" class="btn btn-primary btn-glow" style="margin-right: 15px;">Browse Inventory</a>                 <a href="404.html" class="btn btn-outline">Contact Our Experts</a>             </div>         </div>     </section>      <!-- Footer -->     <footer class="luxury-footer" id="contact">         <div class="footer-logo-massive">BUDGET CARS</div>         <div class="container footer-grid" style="position: relative; z-index: 10;">             <div class="footer-col" data-aos="fade-up">                 <a href="#" class="logo footer-logo" style="margin-bottom: 20px;">                     <img src="redlogo.webp" alt="Budget Cars Logo" style="height: 40px;">                 </a>                 <p>Your premium destination for high-quality used vehicles. We prioritize customer satisfaction above all.</p>                 <div class="chat-link-wrapper" style="margin-top: 20px;">                     <a href="#"><i class="fa-brands fa-facebook-f" style="margin-right: 15px;"></i></a>                     <a href="#"><i class="fa-brands fa-twitter" style="margin-right: 15px;"></i></a>                     <a href="#"><i class="fa-brands fa-instagram" style="margin-right: 15px;"></i></a>                     <a href="#"><i class="fa-brands fa-youtube"></i></a>                 </div>             </div>                          <div class="footer-col" data-aos="fade-up" data-aos-delay="100">                 <h3>Quick Links</h3>                 <ul>                     <li><a href="index.html">Home</a></li>                     <li><a href="inventory.html">Browse Inventory</a></li>                     <li><a href="services.html">Our Services</a></li>                     <li><a href="about.html">About Us</a></li>                     <li><a href="reviews.html">Customer Reviews</a></li>                 </ul>             </div>                          <div class="footer-col" data-aos="fade-up" data-aos-delay="200">                 <h3>Contact Info</h3>                 <ul class="contact-info">                     <li><i class="fa-solid fa-location-dot"></i> MMR Complex, Salem - 636 003, Tamil Nadu, India</li>                     <li><i class="fa-solid fa-phone"></i> +91 74880 99999</li>                     <li><i class="fa-solid fa-envelope"></i> info@stackly.com</li>                     <li><i class="fa-solid fa-clock"></i> Mon - Sat: 9:00 AM - 7:00 PM</li>                 </ul>             </div>                          <div class="footer-col" data-aos="fade-up" data-aos-delay="300">                 <h3>Newsletter</h3>                 <p>Subscribe to our newsletter to get latest updates and offers.</p>                 <form class="newsletter-form" onsubmit="event.preventDefault(); window.location.href='404.html';">                     <input type="email" placeholder="Your Email Address" required>                     <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>                 </form>             </div>         </div>                  <div class="footer-bottom container" style="position: relative; z-index: 10; margin-top: 50px;">             <p>&copy; 2026 Budget Cars. All Rights Reserved.</p>         </div>     </footer>      <!-- Scripts -->     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>     <script src="script.js"></script>          <!-- Custom Page Scripts -->     <script>         // Init AOS         AOS.init({             duration: 800,             easing: 'ease-out-cubic',             once: true,             offset: 50         });          // Register GSAP plugins         gsap.registerPlugin(ScrollTrigger);                   // Horizontal Timeline Scroll
+         let track = document.getElementById('timelineTrack');
+         if (track && window.innerWidth > 992) {
+             gsap.to(track, {
+                 x: () => -(track.scrollWidth - window.innerWidth + 40),
+                 ease: "none",
+                 scrollTrigger: {
+                     trigger: "#story",
+                     start: "top top",
+                     end: () => "+=" + track.scrollWidth,
+                     pin: true,
+                     scrub: 1,
+                     invalidateOnRefresh: true
+                 }
+             });
+         }
+
+         // Horizontal Gallery Scroll
+         let gallery = document.getElementById('galleryTrack');
+         if (gallery && window.innerWidth > 992) {
+             gsap.to(gallery, {
+                 x: () => -(gallery.scrollWidth - window.innerWidth + 40),
+                 ease: "none",
+                 scrollTrigger: {
+                     trigger: "#showroom-gallery",
+                     start: "top top",
+                     end: () => "+=" + gallery.scrollWidth,
+                     pin: true,
+                     scrub: 1,
+                     invalidateOnRefresh: true
+                 }
+             });
+         }
+
+         // Animated Counters
+         const counters = document.querySelectorAll('.counter');
+         if (counters.length > 0) {
+             ScrollTrigger.create({
+                 trigger: ".stats-section",
+                 start: "top 85%",
+                 once: true,
+                 onEnter: () => {
+                     counters.forEach(counter => {
+                         const target = +counter.getAttribute('data-target');
+                         gsap.to(counter, {
+                             innerHTML: target,
+                             duration: 2.5,
+                             snap: { innerHTML: 1 },
+                             ease: "power2.out"
+                         });
+                     });
+                 }
+             });
+         }
+
+         // Refresh ScrollTrigger on load
+         window.addEventListener('load', () => {
+             ScrollTrigger.refresh();
+         });
+
+         // 3D Tilt Effect for Leadership Cards         const tiltCards = document.querySelectorAll('.tilt-card');         tiltCards.forEach(card => {             card.addEventListener('mousemove', e => {                 const rect = card.getBoundingClientRect();                 const x = e.clientX - rect.left;                 const y = e.clientY - rect.top;                                  const centerX = rect.width / 2;                 const centerY = rect.height / 2;                                  const rotateX = ((y - centerY) / centerY) * -10;                 const rotateY = ((x - centerX) / centerX) * 10;                                  card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;             });                          card.addEventListener('mouseleave', () => {                 card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;             });         });     </script> </body> </html>
+
+
+
+
+
+
+
+

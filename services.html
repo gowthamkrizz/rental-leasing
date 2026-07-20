@@ -1,0 +1,803 @@
+﻿<!DOCTYPE html> <html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>Premium Services | Stackly Automotive</title>          <!-- Google Fonts -->     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">          <!-- Material Icons -->     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">          <!-- AOS CSS -->     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">          <!-- Styles -->     <link rel="stylesheet" href="styles.css">     <link rel="stylesheet" href="premium-styles.css"> <style>
+/* SERVICES PAGE HERO - MOBILE FIX */
+@media screen and (max-width: 768px) {
+
+    /* Hero section: auto height, centred column */
+    .service-hero {
+        height: auto !important;
+        min-height: 100svh !important;
+        padding: 90px 20px 50px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        position: relative !important;
+    }
+
+    /* Hide scroll indicator */
+    .scroll-indicator,
+    .hero-scroll,
+    [class*="scroll-hint"],
+    .service-hero > *:last-child {
+        display: none !important;
+    }
+
+    /* Hero layout: single column */
+    .service-hero .hero-split,
+    .service-hero .hero-content,
+    .service-hero .hero-left,
+    .service-hero .hero-split-left,
+    .service-hero > .container,
+    .hero-content-left {
+        width: 100% !important;
+        text-align: center !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 18px !important;
+        padding: 0 !important;
+    }
+
+    /* Hide right split (image/floating element) on mobile */
+    .service-hero .hero-right,
+    .service-hero .hero-split-right,
+    .hero-content-right {
+        display: none !important;
+    }
+
+    /* Heading */
+    .service-hero h1,
+    .split-text-reveal {
+        font-size: 2.4rem !important;
+        line-height: 1.15 !important;
+        text-align: center !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Subtitle */
+    .service-hero .hero-subtitle {
+        font-size: 0.92rem !important;
+        line-height: 1.65 !important;
+        text-align: center !important;
+        max-width: 100% !important;
+        color: #bbb !important;
+        margin: 0 !important;
+    }
+
+    /* CTA buttons: stacked, centred */
+    .hero-cta-group {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+    .hero-cta-group .btn,
+    .hero-cta-group a {
+        width: 100% !important;
+        max-width: 280px !important;
+        text-align: center !important;
+        padding: 14px 20px !important;
+        font-size: 0.82rem !important;
+        letter-spacing: 1.5px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Stats/badges row if present */
+    .hero-stats,
+    .hero-badges {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+}
+</style>
+<style>
+/* SERVICES PAGE - ALL SECTIONS MOBILE FIX */
+@media screen and (max-width: 768px) {
+
+    /* Global: no overflow */
+    html, body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+    }
+
+    /* All sections: centred, padded */
+    .service-categories-section,
+    .service-journey-section,
+    .why-workshop-section,
+    .maintenance-packages-section,
+    .before-after-section,
+    .experts-section {
+        padding: 50px 15px !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* All containers inside sections */
+    .service-categories-section .container,
+    .service-journey-section .container,
+    .why-workshop-section .container,
+    .maintenance-packages-section .container,
+    .before-after-section .container,
+    .experts-section .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Section headers: centred */
+    .section-header,
+    .section-header.text-center {
+        text-align: center !important;
+        margin-bottom: 35px !important;
+        width: 100% !important;
+    }
+    .section-header h2 {
+        font-size: 1.8rem !important;
+        line-height: 1.2 !important;
+        margin-bottom: 12px !important;
+    }
+    .section-header p {
+        font-size: 0.9rem !important;
+        max-width: 100% !important;
+        line-height: 1.6 !important;
+    }
+
+    /* --- SERVICE CATEGORIES GRID --- */
+    .service-categories-grid,
+    .categories-grid,
+    .service-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 15px !important;
+        width: 100% !important;
+    }
+    .service-category-card,
+    .category-card {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 20px 15px !important;
+        text-align: center !important;
+    }
+    .service-category-card h3,
+    .category-card h3 {
+        font-size: 0.95rem !important;
+    }
+
+    /* --- SERVICE JOURNEY (HORIZONTAL GSAP) --- */
+    .service-journey-section .journey-steps,
+    .journey-wrapper,
+    .steps-container {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 25px !important;
+        width: 100% !important;
+        overflow: visible !important;
+        transform: none !important;
+    }
+    .journey-step,
+    .step-card {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+    }
+
+    /* --- WHY WORKSHOP GRID --- */
+    .workshop-features-grid,
+    .features-grid,
+    .why-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        width: 100% !important;
+    }
+    .feature-card,
+    .workshop-feature {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+        padding: 24px 20px !important;
+    }
+
+    /* --- MAINTENANCE PACKAGES --- */
+    .packages-grid,
+    .pricing-grid,
+    .maintenance-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        width: 100% !important;
+    }
+    .package-card,
+    .pricing-card {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .package-card .btn,
+    .pricing-card .btn {
+        width: 100% !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- BEFORE/AFTER SECTION --- */
+    #baSlider,
+    .before-after-slider {
+        width: 100% !important;
+        height: 220px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- EXPERTS / TEAM SECTION --- */
+    .experts-grid,
+    .team-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 15px !important;
+        width: 100% !important;
+    }
+    .expert-card,
+    .team-card {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+    }
+    .expert-card img,
+    .team-card img {
+        width: 80px !important;
+        height: 80px !important;
+        border-radius: 50% !important;
+        object-fit: cover !important;
+    }
+    .expert-card h3,
+    .team-card h3 {
+        font-size: 0.9rem !important;
+    }
+    .expert-card p,
+    .team-card p {
+        font-size: 0.8rem !important;
+    }
+
+    /* All buttons in services page */
+    .service-categories-section .btn,
+    .maintenance-packages-section .btn,
+    .why-workshop-section .btn,
+    .experts-section .btn {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* CTA section at bottom */
+    .services-cta,
+    .cta-section {
+        padding: 40px 20px !important;
+        text-align: center !important;
+    }
+    .services-cta h2,
+    .cta-section h2 {
+        font-size: 1.8rem !important;
+    }
+    .services-cta .btn-group,
+    .cta-section .btn-group {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+}
+</style>
+<style>
+/* MEET OUR MASTER TECHS - MOBILE FIX */
+@media screen and (max-width: 768px) {
+
+    /* Section padding */
+    .experts-section {
+        padding: 50px 15px !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        width: 100% !important;
+    }
+
+    /* Grid: single column on mobile for proper card display */
+    .experts-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 25px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Each expert card: full width */
+    .expert-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        border-radius: 20px !important;
+        overflow: hidden !important;
+        text-align: center !important;
+        padding: 0 !important;
+    }
+
+    /* Expert image wrapper: proper height, no clipping */
+    .expert-img-wrapper {
+        width: 100% !important;
+        height: 260px !important;
+        overflow: hidden !important;
+        position: relative !important;
+        border-radius: 20px 20px 0 0 !important;
+    }
+    .expert-img-wrapper img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: top center !important;
+        display: block !important;
+    }
+
+    /* Badges (15 YRS EXP / CERTIFIED): position inside image */
+    .expert-img-wrapper .badge,
+    .expert-img-wrapper [class*="badge"],
+    .expert-card .experience-badge,
+    .expert-card .cert-badge {
+        position: absolute !important;
+        bottom: 12px !important;
+        font-size: 0.7rem !important;
+        padding: 5px 10px !important;
+        border-radius: 6px !important;
+    }
+    .expert-img-wrapper .badge:first-of-type,
+    .expert-img-wrapper .exp-badge {
+        left: 12px !important;
+    }
+    .expert-img-wrapper .badge:last-of-type,
+    .expert-img-wrapper .cert-badge {
+        right: 12px !important;
+    }
+
+    /* Expert info: text block */
+    .expert-info {
+        padding: 20px !important;
+        background: var(--dark-alt, #111) !important;
+        border-radius: 0 0 20px 20px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .expert-info h4 {
+        font-size: 1.1rem !important;
+        margin-bottom: 5px !important;
+        font-weight: 700 !important;
+    }
+    .expert-role {
+        font-size: 0.85rem !important;
+        color: #e63946 !important;
+        margin-bottom: 12px !important;
+    }
+
+    /* Certification badges inside info */
+    .expert-certs {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        margin-bottom: 14px !important;
+    }
+    .expert-certs .badge,
+    .expert-certs span {
+        font-size: 0.72rem !important;
+        padding: 4px 10px !important;
+        border-radius: 20px !important;
+        white-space: nowrap !important;
+    }
+
+    /* Stats row (years, cars) */
+    .expert-stats {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 20px !important;
+        padding-top: 12px !important;
+        border-top: 1px solid rgba(255,255,255,0.06) !important;
+    }
+    .expert-stats div {
+        text-align: center !important;
+        font-size: 0.8rem !important;
+    }
+    .expert-stats strong {
+        display: block !important;
+        font-size: 1.1rem !important;
+        color: #e63946 !important;
+    }
+}
+</style>
+<style>
+/* LIVE SERVICE BOOKING SECTION - MOBILE FIX */
+@media screen and (max-width: 768px) {
+
+    /* Section padding */
+    .service-booking-section {
+        padding: 50px 15px !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+    .service-booking-section .container {
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Glass wrapper: full width, stack form + info vertically */
+    .booking-glass-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 24px 16px !important;
+        border-radius: 20px !important;
+        gap: 30px !important;
+    }
+
+    /* Form side: full width */
+    .booking-form-side {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .booking-form-side h2 {
+        font-size: 1.8rem !important;
+        margin-bottom: 8px !important;
+    }
+    .booking-form-side > p {
+        font-size: 0.9rem !important;
+        margin-bottom: 20px !important;
+        color: #bbb !important;
+    }
+
+    /* Form: stack all rows vertically */
+    .luxury-form {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Form row: each row becomes single column */
+    .form-row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+        width: 100% !important;
+        margin-bottom: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Each form group full width */
+    .form-group {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .form-group label {
+        font-size: 0.85rem !important;
+        display: block !important;
+        margin-bottom: 6px !important;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 12px 14px !important;
+        font-size: 0.9rem !important;
+        border-radius: 10px !important;
+    }
+
+    /* AI advisor box */
+    .ai-advisor-box,
+    .ai-box {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 14px !important;
+        border-radius: 12px !important;
+        font-size: 0.85rem !important;
+        margin-bottom: 16px !important;
+    }
+
+    /* VIP checkbox row */
+    .vip-option,
+    .form-checkbox-row,
+    .checkbox-row {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        flex-wrap: wrap !important;
+        font-size: 0.88rem !important;
+        margin-bottom: 20px !important;
+    }
+    .vip-option input[type="checkbox"],
+    .form-checkbox-row input[type="checkbox"] {
+        width: 18px !important;
+        height: 18px !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Submit button full width */
+    .booking-form-side .btn,
+    #serviceForm .btn,
+    #serviceForm button[type="submit"] {
+        width: 100% !important;
+        padding: 15px !important;
+        font-size: 0.9rem !important;
+        box-sizing: border-box !important;
+        letter-spacing: 1px !important;
+    }
+
+    /* Info side (right panel): full width below form */
+    .booking-info-side,
+    .booking-right {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+    }
+    .booking-info-side h3,
+    .booking-right h3 {
+        font-size: 1.2rem !important;
+        margin-bottom: 10px !important;
+    }
+    .info-item,
+    .booking-feature {
+        display: flex !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        font-size: 0.88rem !important;
+    }
+}
+</style>
+<style>
+/* CLIENT TESTIMONIALS - MOBILE FIX */
+@media screen and (max-width: 768px) {
+
+    .service-reviews-section {
+        padding: 50px 15px !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        overflow: hidden !important;
+    }
+    .service-reviews-section .container {
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .service-reviews-section .section-header h2 {
+        font-size: 1.8rem !important;
+        text-align: center !important;
+    }
+
+    /* Carousel: stack cards vertically, no horizontal scroll */
+    .reviews-carousel {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 20px !important;
+        overflow-x: hidden !important;
+        padding-bottom: 10px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Each review card: full width, no fixed min-width */
+    .review-glass-card {
+        min-width: unset !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 22px 18px !important;
+        border-radius: 16px !important;
+        text-align: left !important;
+    }
+
+    /* Stars */
+    .review-glass-card .stars {
+        font-size: 0.9rem !important;
+        margin-bottom: 12px !important;
+    }
+
+    /* Review text */
+    .review-glass-card p,
+    .review-glass-card .review-text {
+        font-size: 0.9rem !important;
+        line-height: 1.65 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        width: 100% !important;
+    }
+
+    /* Reviewer info row */
+    .reviewer-info,
+    .review-author {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+        margin-top: 16px !important;
+        flex-wrap: nowrap !important;
+    }
+    .reviewer-info img,
+    .review-author img,
+    .reviewer-avatar {
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 50% !important;
+        object-fit: cover !important;
+        flex-shrink: 0 !important;
+    }
+    .reviewer-info h5,
+    .reviewer-info strong,
+    .review-author strong {
+        font-size: 0.9rem !important;
+        font-weight: 700 !important;
+        display: block !important;
+    }
+    .reviewer-info span,
+    .review-author span {
+        font-size: 0.78rem !important;
+        color: #aaa !important;
+    }
+
+    /* Carousel dots / pagination if any */
+    .carousel-dots,
+    .swiper-pagination {
+        margin-top: 10px !important;
+        text-align: center !important;
+    }
+}
+</style>
+</head> <body class="dark-theme service-page">     <!-- Navbar -->     <header class="header" id="header">         <div class="container header-container">             <a href="#" class="logo">                 <img src="redlogo.webp" alt="Budget Cars Logo" style="height: 40px;">             </a>             <nav class="navbar" id="navbar">                 <ul class="nav-links">                     <li><a href="index.html">Home</a></li>                     <li><a href="inventory.html">Inventory</a></li>                     <li><a href="services.html" class="active">Services</a></li>                     <li><a href="about.html">About Us</a></li>                     <li><a href="reviews.html">Reviews</a></li>                 </ul>                 <div class="header-actions">                     <a href="login.html" class="btn btn-primary" style="margin-right: 10px;">Login</a>                 </div>             </nav>             <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">                 <i class="fa-solid fa-bars"></i>             </button>         </div>     </header>      <!-- 1. Cinematic Hero Section -->     <section class="service-hero">         <div class="service-hero-bg">             <img src="images/services-img-1.webp" alt="Luxury Garage" class="hero-bg-parallax">             <div class="hero-overlay-dark"></div>             <div class="animated-particles" id="particles-js"></div>         </div>                  <div class="container service-hero-content">             <div class="hero-split-left" data-aos="fade-right" data-aos-duration="1500">                 <h1 class="split-text-reveal">Premium Care<br><span class="text-gradient">For Every Journey.</span></h1>                 <p class="hero-subtitle">State-of-the-art diagnostic technology combined with master technician expertise. We treat every vehicle as a masterpiece.</p>                 <div class="hero-cta-group">                     <button class="btn btn-primary btn-lg magnetic-btn"  onclick="window.location.href='404.html'; return false;">Book a Service</button>                     <button class="btn btn-outline btn-lg magnetic-btn"  onclick="window.location.href='404.html'; return false;">Explore Services</button>                 </div>             </div>             <div class="hero-split-right" data-aos="fade-left" data-aos-duration="2000" data-aos-delay="300">                 <img src="images/unique_img_77.webp" alt="Engine Bay" class="floating-engine" style="border-radius:20px; box-shadow:0 30px 60px rgba(0,0,0,0.8);">                 <div class="floating-spec spec-1"><i class="fa-solid fa-microchip"></i> AI Diagnostics</div>                 <div class="floating-spec spec-2"><i class="fa-solid fa-screwdriver-wrench"></i> OEM Parts</div>             </div>         </div>         <div class="scroll-indicator">             <span>Scroll</span>             <div class="mouse"><div class="wheel"></div></div>         </div>     </section>      <!-- 2. Premium Service Categories -->     <section class="service-categories-section" id="categories">         <div class="container">             <div class="section-header text-center" data-aos="fade-up">                 <h2 class="title">Our <span class="text-gradient">Services</span></h2>                 <p class="subtitle">Comprehensive luxury care tailored to your vehicle's exact specifications.</p>             </div>                          <div class="service-glass-grid">                 <!-- Panel 1 -->                 <div class="service-glass-panel" data-aos="fade-up">                     <img src="images/unique_img_78.webp" alt="Inspection" class="panel-bg">                     <div class="panel-overlay"></div>                     <div class="panel-content">                         <div class="panel-icon"><span class="material-icons">plumbing</span></div>                         <h3>Vehicle Inspection</h3>                         <p>Comprehensive 150-point digital inspection.</p>                         <div class="panel-meta">                             <span><i class="fa-regular fa-clock"></i> 45 mins</span>                             <span><i class="fa-solid fa-tag"></i> From $99</span>                         </div>                         <button class="btn btn-outline btn-sm explore-btn" onclick="window.location.href='404.html'; return false;">Explore</button>                     </div>                 </div>                 <!-- Panel 2 -->                 <div class="service-glass-panel" data-aos="fade-up" data-aos-delay="100">                     <img src="images/unique_img_79.webp" alt="Maintenance" class="panel-bg">                     <div class="panel-overlay"></div>                     <div class="panel-content">                         <div class="panel-icon"><span class="material-icons">build_circle</span></div>                         <h3>Scheduled Maintenance</h3>                         <p>Factory-recommended mileage services.</p>                         <div class="panel-meta">                             <span><i class="fa-regular fa-clock"></i> 2 hrs</span>                             <span><i class="fa-solid fa-tag"></i> From $199</span>                         </div>                         <button class="btn btn-outline btn-sm explore-btn" onclick="window.location.href='404.html'; return false;">Explore</button>                     </div>                 </div>                 <!-- Panel 3 -->                 <div class="service-glass-panel" data-aos="fade-up" data-aos-delay="200">                     <img src="images/unique_img_80.webp" alt="Engine" class="panel-bg">                     <div class="panel-overlay"></div>                     <div class="panel-content">                         <div class="panel-icon"><span class="material-icons">memory</span></div>                         <h3>Engine Diagnostics</h3>                         <p>Advanced computer diagnostics and tuning.</p>                         <div class="panel-meta">                             <span><i class="fa-regular fa-clock"></i> 1 hr</span>                             <span><i class="fa-solid fa-tag"></i> From $149</span>                         </div>                         <button class="btn btn-outline btn-sm explore-btn" onclick="window.location.href='404.html'; return false;">Explore</button>                     </div>                 </div>                 <!-- Panel 4 -->                 <div class="service-glass-panel" data-aos="fade-up">                     <img src="images/unique_img_81.webp" alt="Brakes" class="panel-bg">                     <div class="panel-overlay"></div>                     <div class="panel-content">                         <div class="panel-icon"><span class="material-icons">tire_repair</span></div>                         <h3>Brake Service</h3>                         <p>High-performance pad and rotor replacement.</p>                         <div class="panel-meta">                             <span><i class="fa-regular fa-clock"></i> 1.5 hrs</span>                             <span><i class="fa-solid fa-tag"></i> From $299</span>                         </div>                         <button class="btn btn-outline btn-sm explore-btn" onclick="window.location.href='404.html'; return false;">Explore</button>                     </div>                 </div>                 <!-- Panel 5 -->                 <div class="service-glass-panel" data-aos="fade-up" data-aos-delay="100">                     <img src="images/unique_img_82.webp" alt="Oil" class="panel-bg">                     <div class="panel-overlay"></div>                     <div class="panel-content">                         <div class="panel-icon"><span class="material-icons">water_drop</span></div>                         <h3>Oil Change</h3>                         <p>Synthetic oil and premium filter replacement.</p>                         <div class="panel-meta">                             <span><i class="fa-regular fa-clock"></i> 30 mins</span>                             <span><i class="fa-solid fa-tag"></i> From $89</span>                         </div>                         <button class="btn btn-outline btn-sm explore-btn" onclick="window.location.href='404.html'; return false;">Explore</button>                     </div>                 </div>                 <!-- Panel 6 -->                 <div class="service-glass-panel" data-aos="fade-up" data-aos-delay="200">                     <img src="images/unique_img_83.webp" alt="Tires" class="panel-bg">                     <div class="panel-overlay"></div>                     <div class="panel-content">                         <div class="panel-icon"><span class="material-icons">adjust</span></div>                         <h3>Tire Replacement</h3>                         <p>Premium brands, mounting, and laser balancing.</p>                         <div class="panel-meta">                             <span><i class="fa-regular fa-clock"></i> 1 hr</span>                             <span><i class="fa-solid fa-tag"></i> Varies</span>                         </div>                         <button class="btn btn-outline btn-sm explore-btn" onclick="window.location.href='404.html'; return false;">Explore</button>                     </div>                 </div>                 <!-- Panel 7, 8, 9 -->                 <div class="service-glass-panel" data-aos="fade-up">                     <img src="images/unique_img_84.webp" alt="Battery" class="panel-bg">                     <div class="panel-overlay"></div>                     <div class="panel-content">                         <div class="panel-icon"><span class="material-icons">battery_charging_full</span></div>                         <h3>Battery Service</h3>                         <p>Testing and replacement with AGM batteries.</p>                         <div class="panel-meta">                             <span><i class="fa-regular fa-clock"></i> 20 mins</span>                             <span><i class="fa-solid fa-tag"></i> From $150</span>                         </div>                         <button class="btn btn-outline btn-sm explore-btn" onclick="window.location.href='404.html'; return false;">Explore</button>                     </div>                 </div>                 <div class="service-glass-panel" data-aos="fade-up" data-aos-delay="100">                     <img src="images/unique_img_85.webp" alt="AC" class="panel-bg">                     <div class="panel-overlay"></div>                     <div class="panel-content">                         <div class="panel-icon"><span class="material-icons">ac_unit</span></div>                         <h3>Air Conditioning</h3>                         <p>System flush, recharge, and leak detection.</p>                         <div class="panel-meta">                             <span><i class="fa-regular fa-clock"></i> 1.5 hrs</span>                             <span><i class="fa-solid fa-tag"></i> From $129</span>                         </div>                         <button class="btn btn-outline btn-sm explore-btn" onclick="window.location.href='404.html'; return false;">Explore</button>                     </div>                 </div>                 <div class="service-glass-panel" data-aos="fade-up" data-aos-delay="200">                     <img src="images/unique_img_86.webp" alt="Detailing" class="panel-bg">                     <div class="panel-overlay"></div>                     <div class="panel-content">                         <div class="panel-icon"><span class="material-icons">auto_awesome</span></div>                         <h3>Detailing & Ceramic</h3>                         <p>Paint correction and 9H ceramic coating.</p>                         <div class="panel-meta">                             <span><i class="fa-regular fa-clock"></i> 2 Days</span>                             <span><i class="fa-solid fa-tag"></i> From $499</span>                         </div>                         <button class="btn btn-outline btn-sm explore-btn" onclick="window.location.href='404.html'; return false;">Explore</button>                     </div>                 </div>                 <!-- 10, 11, 12 -->                 <div class="service-glass-panel" data-aos="fade-up">
+                     <img src="images/insurance_service.webp" alt="Insurance Assistance" class="panel-bg">
+                     <div class="panel-overlay"></div>
+                     <div class="panel-content">
+                         <div class="panel-icon"><span class="material-icons">shield</span></div>
+                         <h3>Insurance Assistance</h3>
+                         <p>Complete claim management and direct billing.</p>
+                         <button class="btn btn-outline btn-sm explore-btn" style="margin-top:20px;" onclick="window.location.href='404.html'; return false;">Explore</button>
+                     </div>
+                 </div>
+                 <div class="service-glass-panel" data-aos="fade-up" data-aos-delay="100">
+                     <img src="images/roadside_service.webp" alt="Roadside Assistance" class="panel-bg">
+                     <div class="panel-overlay"></div>
+                     <div class="panel-content">
+                         <div class="panel-icon"><span class="material-icons">support_agent</span></div>
+                         <h3>Roadside Assistance</h3>
+                         <p>24/7 towing and emergency on-site support.</p>
+                         <button class="btn btn-outline btn-sm explore-btn" style="margin-top:20px;" onclick="window.location.href='404.html'; return false;">Explore</button>
+                     </div>
+                 </div>
+                 <div class="service-glass-panel" data-aos="fade-up" data-aos-delay="200">
+                     <img src="images/warranty_service.webp" alt="Warranty Services" class="panel-bg">
+                     <div class="panel-overlay"></div>
+                     <div class="panel-content">
+                         <div class="panel-icon"><span class="material-icons">verified</span></div>
+                         <h3>Warranty Services</h3>
+                         <p>Extended warranty claims and OEM fulfillment.</p>
+                         <button class="btn btn-outline btn-sm explore-btn" style="margin-top:20px;" onclick="window.location.href='404.html'; return false;">Explore</button>
+                     </div>
+                 </div>             </div>         </div>     </section>      <!-- 3. Interactive Service Journey (Horizontal GSAP) -->     <section class="service-journey-section">         <div class="container">             <div class="section-header text-center">                 <h2 class="title" style="margin-bottom: 50px;">The Service <span class="text-gradient">Journey</span></h2>             </div>             <div class="journey-timeline-wrapper">                 <div class="journey-line"></div>                 <div class="journey-steps">                     <div class="journey-step" data-aos="zoom-in" data-aos-delay="0">                         <div class="step-dot"><span class="material-icons">event</span></div>                         <h4>1. Book Service</h4>                         <p>Schedule online instantly.</p>                     </div>                     <div class="journey-step" data-aos="zoom-in" data-aos-delay="150">                         <div class="step-dot"><span class="material-icons">rv_hookup</span></div>                         <h4>2. Pickup</h4>                         <p>VIP Concierge retrieves car.</p>                     </div>                     <div class="journey-step" data-aos="zoom-in" data-aos-delay="300">                         <div class="step-dot"><span class="material-icons">search</span></div>                         <h4>3. Inspection</h4>                         <p>150-pt digital report.</p>                     </div>                     <div class="journey-step" data-aos="zoom-in" data-aos-delay="450">                         <div class="step-dot"><span class="material-icons">engineering</span></div>                         <h4>4. Service</h4>                         <p>Expert repairs & maintenance.</p>                     </div>                     <div class="journey-step" data-aos="zoom-in" data-aos-delay="600">                         <div class="step-dot"><span class="material-icons">verified_user</span></div>                         <h4>5. Quality Check</h4>                         <p>Rigorous final testing.</p>                     </div>                     <div class="journey-step" data-aos="zoom-in" data-aos-delay="750">                         <div class="step-dot"><span class="material-icons">home</span></div>                         <h4>6. Delivery</h4>                         <p>Washed and returned.</p>                     </div>                 </div>             </div>         </div>     </section>      <!-- 4. Why Choose Our Workshop -->     <section class="why-workshop-section">         <div class="container">             <div class="section-header text-center" data-aos="fade-up">                 <h2 class="title">Workshop <span class="text-gradient">Excellence</span></h2>             </div>             <div class="workshop-features-grid">                 <div class="feature-glass-card" data-aos="flip-left">                     <span class="material-icons text-primary" style="font-size: 3rem;">military_tech</span>                     <h3>Certified Techs</h3>                     <p>Master-level mechanics trained directly by OEM manufacturers.</p>                 </div>                 <div class="feature-glass-card" data-aos="flip-left" data-aos-delay="100">                     <span class="material-icons text-primary" style="font-size: 3rem;">settings</span>                     <h3>Genuine Parts</h3>                     <p>We strictly use OEM components to preserve vehicle integrity.</p>                 </div>                 <div class="feature-glass-card" data-aos="flip-left" data-aos-delay="200">                     <span class="material-icons text-primary" style="font-size: 3rem;">price_check</span>                     <h3>Transparent Pricing</h3>                     <p>No hidden fees. Approve every quote digitally before work begins.</p>                 </div>                 <div class="feature-glass-card" data-aos="flip-left">                     <span class="material-icons text-primary" style="font-size: 3rem;">bolt</span>                     <h3>Express Service</h3>                     <p>Dedicated pit-crew style lanes for routine maintenance.</p>                 </div>                 <div class="feature-glass-card" data-aos="flip-left" data-aos-delay="100">                     <span class="material-icons text-primary" style="font-size: 3rem;">description</span>                     <h3>Digital Reports</h3>                     <p>Receive videos and photos of your vehicle's inspection directly.</p>                 </div>                 <div class="feature-glass-card" data-aos="flip-left" data-aos-delay="200">                     <span class="material-icons text-primary" style="font-size: 3rem;">public</span>                     <h3>Nationwide Support</h3>                     <p>Our warranties are honored at our certified partners nationwide.</p>                 </div>             </div>         </div>     </section>      <!-- 5. Featured Maintenance Packages (Pricing) -->     <section class="maintenance-packages-section">         <div class="container">             <div class="section-header text-center" data-aos="fade-up">                 <h2 class="title">Maintenance <span class="text-gradient">Packages</span></h2>             </div>             <div class="pricing-grid">                 <!-- Basic -->                 <div class="pricing-card" data-aos="fade-up">                     <h4>Basic Care</h4>                     <div class="price"><span>$</span>199</div>                     <ul class="pricing-features">                         <li><i class="material-icons text-primary">check</i> Oil & Filter Change</li>                         <li><i class="material-icons text-primary">check</i> Tire Rotation</li>                         <li><i class="material-icons text-primary">check</i> Fluid Top-up</li>                         <li><i class="material-icons text-primary">check</i> 50-Point Inspection</li>                         <li class="disabled"><i class="material-icons">close</i> Interior Detailing</li>                         <li class="disabled"><i class="material-icons">close</i> VIP Pickup</li>                     </ul>                     <div class="pricing-meta">Est. Duration: 1 Hour</div>                     <button class="btn btn-outline w-100" onclick="window.location.href='404.html'; return false;">Book Basic</button>                 </div>                 <!-- Premium (Recommended) -->                 <div class="pricing-card recommended" data-aos="fade-up" data-aos-delay="100">                     <div class="recommend-badge">Most Popular</div>                     <h4>Premium Care</h4>                     <div class="price"><span>$</span>399</div>                     <ul class="pricing-features">                         <li><i class="material-icons text-primary">check</i> All Basic Features</li>                         <li><i class="material-icons text-primary">check</i> Air Filter Change</li>                         <li><i class="material-icons text-primary">check</i> AC Performance Check</li>                         <li><i class="material-icons text-primary">check</i> 100-Point Inspection</li>                         <li><i class="material-icons text-primary">check</i> Standard Wash</li>                         <li class="disabled"><i class="material-icons">close</i> VIP Pickup</li>                     </ul>                     <div class="pricing-meta">Est. Duration: 2.5 Hours</div>                     <button class="btn btn-primary w-100" onclick="window.location.href='404.html'; return false;">Book Premium</button>                 </div>                 <!-- Executive -->                 <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">                     <h4>Executive Care</h4>                     <div class="price"><span>$</span>699</div>                     <ul class="pricing-features">                         <li><i class="material-icons text-primary">check</i> All Premium Features</li>                         <li><i class="material-icons text-primary">check</i> Spark Plug Replacement</li>                         <li><i class="material-icons text-primary">check</i> Brake Fluid Flush</li>                         <li><i class="material-icons text-primary">check</i> Deep Interior Detailing</li>                         <li><i class="material-icons text-primary">check</i> 6-Month Warranty</li>                         <li><i class="material-icons text-primary">check</i> Free VIP Pickup</li>                     </ul>                     <div class="pricing-meta">Est. Duration: Half Day</div>                     <button class="btn btn-outline w-100" onclick="window.location.href='404.html'; return false;">Book Exec</button>                 </div>                 <!-- Elite VIP -->                 <div class="pricing-card" data-aos="fade-up" data-aos-delay="300">                     <h4>Elite VIP</h4>                     <div class="price"><span>$</span>1,299</div>                     <ul class="pricing-features">                         <li><i class="material-icons text-primary">check</i> Complete Executive Care</li>                         <li><i class="material-icons text-primary">check</i> Engine Carbon Clean</li>                         <li><i class="material-icons text-primary">check</i> Exterior Paint Correction</li>                         <li><i class="material-icons text-primary">check</i> 9H Ceramic Coating</li>                         <li><i class="material-icons text-primary">check</i> 12-Month Warranty</li>                         <li><i class="material-icons text-primary">check</i> Loaner Vehicle Included</li>                     </ul>                     <div class="pricing-meta">Est. Duration: 2 Days</div>                     <button class="btn btn-outline w-100" onclick="window.location.href='404.html'; return false;">Book Elite</button>                 </div>             </div>         </div>     </section>      <!-- 6. Interactive Before & After Showcase -->     <section class="before-after-section">         <div class="container text-center">             <div class="section-header">                 <h2 class="title" data-aos="fade-up">The <span class="text-gradient">Transformation</span></h2>                 <p style="margin-bottom: 40px; color: #aaa;" data-aos="fade-up">Drag the slider to see our detailing magic.</p>             </div>                          <div class="ba-slider-container" id="baSlider" data-aos="zoom-in">                 <!-- After Image (Bottom) -->                 <img src="images/detailing_after.webp" alt="After Detailing" class="ba-image">                 <div class="ba-label label-after">After</div>                                  <!-- Before Image (Top, gets clipped) -->                 <div class="ba-image-before" id="baBeforeDiv">                     <img src="images/detailing_before.webp" alt="Before Detailing" class="ba-image" style="filter: grayscale(80%) sepia(20%);">                     <div class="ba-label label-before">Before</div>                 </div>                                  <!-- Drag Handle -->                 <div class="ba-handle" id="baHandle">                     <div class="ba-handle-line"></div>                     <div class="ba-handle-button"><span class="material-icons">swap_horiz</span></div>                 </div>             </div>         </div>     </section>      <!-- 7. Meet Our Experts -->
+     <section class="experts-section">
+         <div class="container">
+             <div class="section-header text-center" data-aos="fade-up">
+                 <h2 class="title">Meet Our <span class="text-gradient">Master Techs</span></h2>
+             </div>
+             <div class="experts-grid">
+                 <!-- Tech 1 -->
+                 <div class="expert-card tilt-card" data-aos="fade-up">
+                     <div class="expert-img-wrapper">
+                         <img src="images/expert_marcus.webp" alt="Marcus Wright">
+                     </div>
+                     <div class="expert-info">
+                         <h4>Marcus Wright</h4>
+                         <p class="expert-role">European Auto Specialist</p>
+                         <div class="expert-certs">
+                             <span class="badge">Master Certified</span>
+                             <span class="badge">15 Yrs Exp</span>
+                         </div>
+                     </div>
+                 </div>
+                 <!-- Tech 2 -->
+                 <div class="expert-card tilt-card" data-aos="fade-up" data-aos-delay="100">
+                     <div class="expert-img-wrapper">
+                         <img src="images/expert_sarah.webp" alt="Sarah Jenkins">
+                     </div>
+                     <div class="expert-info">
+                         <h4>Sarah Jenkins</h4>
+                         <p class="expert-role">EV & Hybrid Systems</p>
+                         <div class="expert-certs">
+                             <span class="badge">Tesla Certified</span>
+                             <span class="badge">8 Yrs Exp</span>
+                         </div>
+                     </div>
+                 </div>
+                 <!-- Tech 3 -->
+                 <div class="expert-card tilt-card" data-aos="fade-up" data-aos-delay="200">
+                     <div class="expert-img-wrapper">
+                         <img src="images/expert_david.webp" alt="David Chen">
+                     </div>
+                     <div class="expert-info">
+                         <h4>David Chen</h4>
+                         <p class="expert-role">Performance Tuning</p>
+                         <div class="expert-certs">
+                             <span class="badge">Dyno Specialist</span>
+                             <span class="badge">12 Yrs Exp</span>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>      <!-- 8. Live Service Booking (AI Estimator) -->     <section class="service-booking-section" id="booking">         <div class="container">             <div class="booking-glass-wrapper" data-aos="zoom-in">                 <div class="booking-form-side">                     <h2>Live <span class="text-gradient">Service Booking</span></h2>                     <p>Schedule your appointment in seconds.</p>                     <form class="luxury-form" id="serviceForm">                         <div class="form-row">                             <div class="form-group">                                 <label>Vehicle Brand</label>                                 <select id="bBrand">                                     <option>Select Make</option>                                     <option>Mercedes-Benz</option>                                     <option>BMW</option>                                     <option>Audi</option>                                     <option>Porsche</option>                                     <option>Other Luxury</option>                                 </select>                             </div>                             <div class="form-group">                                 <label>Current Mileage</label>                                 <input type="number" id="bMileage" placeholder="e.g. 45000">                             </div>                         </div>                                                  <div class="ai-recommendation-box" id="aiRecommendBox">                             <i class="material-icons text-primary">smart_toy</i>                             <div class="ai-text">                                 <strong>AI Advisor:</strong> Enter mileage for smart recommendations.                             </div>                         </div>                          <div class="form-row">                             <div class="form-group">                                 <label>Preferred Service</label>                                 <select id="bService" onchange="updateEstCost()">                                     <option value="199">Basic Care ($199)</option>                                     <option value="399" selected>Premium Care ($399)</option>                                     <option value="699">Executive Care ($699)</option>                                     <option value="99">Diagnostic Check ($99)</option>                                 </select>                             </div>                             <div class="form-group">                                 <label>Preferred Date</label>                                 <input type="date">                             </div>                         </div>                                                  <div class="form-row checkbox-row">                             <label class="custom-checkbox">                                 <input type="checkbox" id="bPickup" onchange="updateEstCost()"> <span class="checkmark"></span> VIP Pickup & Delivery (+$50)                             </label>                         </div>                                                  <div class="booking-footer">                             <div class="live-estimator">                                 <span>Estimated Total:</span>                                 <h3 class="text-primary" id="estTotal">$399</h3>                             </div>                             <button type="button" class="btn btn-primary btn-lg magnetic-btn"  onclick="window.location.href='404.html'; return false;">Confirm Booking</button>                         </div>                     </form>                 </div>                 <div class="booking-info-side">                     <div class="status-tracker">                         <h4>Live Tracker Demo</h4>                         <div class="tracker-bar">                             <div class="tracker-progress" style="width: 40%;"></div>                         </div>                         <ul class="tracker-steps">                             <li class="active">Booked</li>                             <li class="active">Picked Up</li>                             <li class="current">In Service</li>                             <li>Quality</li>                             <li>Ready</li>                         </ul>                     </div>                     <div class="rewards-teaser">                         <i class="material-icons" style="font-size: 40px; color: var(--primary);">stars</i>                         <h4>VIP Rewards Member?</h4>                         <p>Sign in to apply your 15% discount and earn points on this service.</p>                         <button class="btn btn-outline btn-sm" onclick="window.location.href='404.html'; return false;">Sign In</button>                     </div>                 </div>             </div>         </div>     </section>      <!-- 9. Emergency Roadside Assistance Banner -->     <section class="emergency-banner">         <div class="container emergency-flex">             <div class="emergency-text" data-aos="fade-right">                 <span class="pulse-dot-red"></span>                 <h2>24/7 Roadside <span class="text-gradient">Assistance</span></h2>                 <p>Flat tire, dead battery, or lockout? Our rapid response unit is standing by.</p>             </div>             <div class="emergency-action" data-aos="fade-left">                 <button class="btn btn-danger btn-massive" onclick="window.location.href='404.html'; return false;">                     <span class="material-icons">phone_in_talk</span>                     Emergency Call                 </button>             </div>         </div>     </section>      <!-- 10. Customer Reviews -->     <section class="service-reviews-section">         <div class="container text-center">             <div class="section-header">                 <h2 class="title" data-aos="fade-up">Client <span class="text-gradient">Testimonials</span></h2>             </div>             <div class="reviews-carousel" data-aos="zoom-in" style="display: flex; gap: 30px; justify-content: center; overflow-x: auto; padding-bottom: 20px; margin-top: 40px;">                 <div class="review-glass-card" style="min-width: 350px; text-align: left;">                     <div class="stars text-primary"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>                     <p class="review-text">"The ceramic coating job was flawless. The digital inspection report gave me total peace of mind."</p>                     <div class="reviewer-info" style="display: flex; align-items: center; gap: 15px; margin-top: 20px;">                         <img src="images/unique_img_92.webp" alt="Client" style="width:50px; height:50px; border-radius:50%;">                         <div>                             <strong>Michael T.</strong>                             <div style="font-size: 0.8rem; color:#aaa;">Porsche 911</div>                         </div>                     </div>                 </div>                 <div class="review-glass-card" style="min-width: 350px; text-align: left;">                     <div class="stars text-primary"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>                     <p class="review-text">"VIP Pickup saved me so much time. The car was returned looking brand new. Exceptional service."</p>                     <div class="reviewer-info" style="display: flex; align-items: center; gap: 15px; margin-top: 20px;">                         <img src="images/unique_img_93.webp" alt="Client" style="width:50px; height:50px; border-radius:50%;">                         <div>                             <strong>Sarah W.</strong>                             <div style="font-size: 0.8rem; color:#aaa;">Range Rover Sport</div>                         </div>                     </div>                 </div>             </div>         </div>     </section>      <!-- 11. Service FAQ -->     <section class="service-faq-section">         <div class="container">             <div class="section-header text-center" data-aos="fade-up">                 <h2 class="title">Frequently Asked <span class="text-gradient">Questions</span></h2>             </div>             <div class="faq-accordion" data-aos="fade-up">                 <div class="faq-item">                     <button class="faq-btn" onclick="window.location.href='404.html'; return false;">Do you use OEM parts? <span class="material-icons">add</span></button>                     <div class="faq-content"><p>Yes, we strictly use Original Equipment Manufacturer (OEM) parts to ensure the highest quality and maintain your vehicle's warranty.</p></div>                 </div>                 <div class="faq-item">                     <button class="faq-btn" onclick="window.location.href='404.html'; return false;">How does the VIP Pickup work? <span class="material-icons">add</span></button>                     <div class="faq-content"><p>Our concierge will arrive at your specified location, complete a quick walk-around, and securely transport your vehicle to our facility. We'll return it once service is complete.</p></div>                 </div>                 <div class="faq-item">                     <button class="faq-btn" onclick="window.location.href='404.html'; return false;">Do you provide loaner vehicles? <span class="material-icons">add</span></button>                     <div class="faq-content"><p>Yes, complimentary loaner vehicles are provided for services taking longer than 4 hours or for clients on our Elite VIP plan.</p></div>                 </div>             </div>         </div>     </section>      <!-- 12. Contact & Map -->     <section class="service-contact-section">         <div class="container">             <div class="contact-grid">                 <div class="contact-details glass-panel" data-aos="fade-right">                     <h3>Workshop Info</h3>                     <ul class="contact-list">                         <li><i class="material-icons text-primary">location_on</i> MMR Complex, Salem - 636 003, TN</li>                         <li><i class="material-icons text-primary">phone</i> +91 74880 99999</li>                         <li><i class="material-icons text-primary">email</i> info@stackly.com</li>                         <li><i class="material-icons text-primary">schedule</i> Mon-Sat: 8:00 AM - 7:00 PM</li>                     </ul>                     <div class="chat-link-wrapper" style="margin-top: 30px;">                         <a href="404.html" class="chat-now-btn"><i class="fa-brands fa-whatsapp"></i> Chat Now</a>                     </div>                 </div>                 <div class="contact-map glass-panel" data-aos="fade-left" style="min-height: 300px; background: url('images/unique_img_94.webp') center/cover; position: relative;">                     <div style="position:absolute; inset:0; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center;">                         <button class="btn btn-primary" onclick="window.location.href='404.html'; return false;"><i class="material-icons">directions</i> Get Directions</button>                     </div>                 </div>             </div>         </div>     </section>           <footer class="luxury-footer" id="contact">         <div class="footer-logo-massive">BUDGET CARS</div>         <div class="container footer-grid" style="position: relative; z-index: 10;">             <div class="footer-col" data-aos="fade-up">                 <a href="#" class="logo footer-logo" style="margin-bottom: 20px;">                     <img src="redlogo.webp" alt="Budget Cars Logo" style="height: 40px;">                 </a>                 <p>Your premium destination for high-quality used vehicles. We prioritize customer satisfaction above all.</p>                 <div class="social-links" style="margin-top: 20px;">                     <a href="#"><i class="fa-brands fa-facebook-f"></i></a>                     <a href="#"><i class="fa-brands fa-twitter"></i></a>                     <a href="#"><i class="fa-brands fa-instagram"></i></a>                     <a href="#"><i class="fa-brands fa-youtube"></i></a>                 </div>             </div>                          <div class="footer-col" data-aos="fade-up" data-aos-delay="100">                 <h3>Quick Links</h3>                 <ul>                     <li><a href="index.html">Home</a></li>                     <li><a href="inventory.html">Browse Inventory</a></li>                     <li><a href="services.html">Our Services</a></li>                     <li><a href="about.html">About Us</a></li>                     <li><a href="reviews.html">Customer Reviews</a></li>                 </ul>             </div>                          <div class="footer-col" data-aos="fade-up" data-aos-delay="200">                 <h3>Contact Info</h3>                 <ul class="contact-info">                     <li><i class="fa-solid fa-location-dot"></i> MMR Complex, Salem - 636 003, Tamil Nadu, India</li>                     <li><i class="fa-solid fa-phone"></i> +91 74880 99999</li>                     <li><i class="fa-solid fa-envelope"></i> info@stackly.com</li>                     <li><i class="fa-solid fa-clock"></i> Mon - Sat: 9:00 AM - 7:00 PM</li>                 </ul>             </div>                          <div class="footer-col" data-aos="fade-up" data-aos-delay="300">                 <h3>Newsletter</h3>                 <p>Subscribe to our newsletter to get latest updates and offers.</p>                 <form class="newsletter-form" onsubmit="event.preventDefault(); window.location.href='404.html';">                     <input type="email" placeholder="Your Email Address" required>                     <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>                 </form>             </div>         </div>                  <div class="footer-bottom container" style="position: relative; z-index: 10; margin-top: 50px;">             <p>&copy; 2026 Budget Cars. All Rights Reserved.</p>         </div>     </footer>      <!-- Scripts -->     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>     <script src="script.js"></script>          <!-- Inline Page Specific Scripts -->     <script>         // Initialize AOS         AOS.init({ duration: 800, once: true });          // Pricing Estimator Logic         function updateEstCost() {             const serviceSelect = document.getElementById('bService');             const pickupCheckbox = document.getElementById('bPickup');             const totalDisplay = document.getElementById('estTotal');                          let total = parseInt(serviceSelect.value);             if(pickupCheckbox.checked) total += 50;                          totalDisplay.textContent = '$' + total;         }          // Before/After Slider Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const slider = document.getElementById('baSlider');
+            const handle = document.getElementById('baHandle');
+            const beforeDiv = document.getElementById('baBeforeDiv');
+            let isDragging = false;
+
+            if (slider && handle && beforeDiv) {
+                const updatePosition = (clientX) => {
+                    let rect = slider.getBoundingClientRect();
+                    let x = clientX - rect.left;
+                    let percent = Math.max(0, Math.min(x / rect.width * 100, 100));
+                    handle.style.left = percent + '%';
+                    beforeDiv.style.width = percent + '%';
+                };
+
+                slider.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    e.preventDefault(); // Prevent browser image drag-and-drop overlay
+                    updatePosition(e.clientX);
+                });
+
+                window.addEventListener('mouseup', () => {
+                    isDragging = false;
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    updatePosition(e.clientX);
+                });
+
+                // Touch support for mobile dragging
+                slider.addEventListener('touchstart', (e) => {
+                    isDragging = true;
+                    if (e.cancelable) e.preventDefault(); // Prevent page scroll during drag interaction
+                    updatePosition(e.touches[0].clientX);
+                }, { passive: false });
+
+                window.addEventListener('touchend', () => {
+                    isDragging = false;
+                });
+
+                window.addEventListener('touchmove', (e) => {
+                    if (!isDragging) return;
+                    updatePosition(e.touches[0].clientX);
+                }, { passive: true });
+            }
+        });
+        
+        // FAQ Accordion             const faqs = document.querySelectorAll('.faq-btn');             faqs.forEach(faq => {                 faq.addEventListener('click', function() {                     this.classList.toggle('active');                     const content = this.nextElementSibling;                     const icon = this.querySelector('.material-icons');                     if (content.style.maxHeight) {                         content.style.maxHeight = null;                         icon.textContent = 'add';                     } else {                         content.style.maxHeight = content.scrollHeight + "px";                         icon.textContent = 'remove';                     }                 });             });              // Mileage AI Simulator             const mileageInput = document.getElementById('bMileage');             const aiBox = document.getElementById('aiRecommendBox');             if(mileageInput) {                 mileageInput.addEventListener('input', (e) => {                     let miles = parseInt(e.target.value);                     if(miles > 60000) {                         aiBox.innerHTML = '<i class="material-icons text-primary">smart_toy</i><div class="ai-text"><strong>AI Advisor:</strong> High mileage detected. Recommended: <span class="text-primary">Executive Care + Timing Belt Check</span>.</div>';                         aiBox.classList.add('pulse');                     } else if (miles > 30000) {                         aiBox.innerHTML = '<i class="material-icons text-primary">smart_toy</i><div class="ai-text"><strong>AI Advisor:</strong> Mid mileage. Recommended: <span class="text-primary">Premium Care</span>.</div>';                         aiBox.classList.remove('pulse');                     }                 });             }         });          function submitBooking() {             const btn = document.querySelector('.service-booking-section .btn-primary');             btn.innerHTML = '<span class="material-icons fa-spin">autorenew</span> Processing...';             setTimeout(() => {                 btn.innerHTML = '<span class="material-icons">check_circle</span> Booked Successfully';                 btn.classList.replace('btn-primary', 'btn-success');                 btn.style.background = '#28a745';                 btn.style.borderColor = '#28a745';             }, 1500);         }     </script> </body> </html>
+
+
+
+
+
+
+
+
+
+
+
+

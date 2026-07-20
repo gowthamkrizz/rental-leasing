@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html> <html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>Admin Dashboard | Budget Cars</title>          <!-- Google Fonts -->     <link rel="preconnect" href="https://fonts.googleapis.com">     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">          <!-- Font Awesome -->     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">          <!-- AOS Animation Library CSS -->     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">          <!-- Custom CSS -->     <link rel="stylesheet" href="styles.css">     <style>         /* Admin Dashboard Data Tables */         .admin-table-container {             background-color: var(--dark-alt);             border-radius: var(--radius-md);             border: 1px solid var(--border);             overflow-x: auto;             margin-bottom: 30px;         }          .admin-table {             width: 100%;             border-collapse: collapse;             text-align: left;         }          .admin-table th,         .admin-table td {             padding: 15px 20px;             border-bottom: 1px solid var(--border);         }          .admin-table th {             font-size: 0.9rem;             font-weight: 600;             color: var(--gray);             text-transform: uppercase;             letter-spacing: 1px;             background-color: rgba(0, 0, 0, 0.2);         }          .admin-table tr:last-child td {             border-bottom: none;         }          .admin-table tbody tr {             transition: var(--transition);         }          .admin-table tbody tr:hover {             background-color: rgba(240, 35, 35, 0.05);         }          .status-badge {             display: inline-block;             padding: 5px 10px;             border-radius: 20px;             font-size: 0.75rem;             font-weight: 600;         }          .status-badge.completed {             background-color: rgba(40, 167, 69, 0.1);             color: #28a745;             border: 1px solid #28a745;         }          .status-badge.pending {             background-color: rgba(255, 193, 7, 0.1);             color: #ffc107;             border: 1px solid #ffc107;         }          .status-badge.active {             background-color: rgba(23, 162, 184, 0.1);             color: #17a2b8;             border: 1px solid #17a2b8;         }          .action-btn {             background: none;             border: none;             color: var(--gray);             cursor: pointer;             font-size: 1rem;             padding: 5px;             transition: var(--transition);         }          .action-btn:hover {             color: var(--primary);         }     </style> <style>
+/* Mobile Dashboard Header */
+.mobile-dash-header { display: none; }
+
+@media screen and (max-width: 768px) {
+    /* Fixed top header bar with logo + hamburger */
+    .mobile-dash-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 12px 20px !important;
+        background: #0a0a0a !important;
+        border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+        position: fixed !important;
+        top: 0 !important; left: 0 !important;
+        width: 100vw !important;
+        z-index: 9999 !important;
+        box-sizing: border-box !important;
+    }
+    /* Hamburger button - styled red */
+    .dash-menu-toggle {
+        background: rgba(230,57,70,0.15) !important;
+        border: 1px solid rgba(230,57,70,0.5) !important;
+        color: #e63946 !important;
+        font-size: 1.2rem !important;
+        cursor: pointer !important;
+        padding: 8px 12px !important;
+        border-radius: 8px !important;
+        line-height: 1 !important;
+        transition: background 0.2s !important;
+    }
+    .dash-menu-toggle:hover { background: rgba(230,57,70,0.3) !important; }
+
+    /* Push layout below fixed header */
+    .dashboard-layout {
+        padding-top: 56px !important;
+        flex-direction: column !important;
+        width: 100vw !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+    /* Sidebar slides in from left, starts offscreen */
+    .dashboard-sidebar {
+        display: flex !important;
+        flex-direction: column !important;
+        position: fixed !important;
+        top: 56px !important; left: -100vw !important;
+        width: 280px !important; max-width: 85vw !important;
+        height: calc(100vh - 56px) !important;
+        z-index: 9998 !important;
+        transition: left 0.3s cubic-bezier(0.4,0,0.2,1) !important;
+        background: #111 !important;
+        border-right: 1px solid rgba(255,255,255,0.07) !important;
+        overflow-y: auto !important;
+        padding: 10px 0 !important;
+    }
+    /* Show sidebar when active */
+    .dashboard-sidebar.show-sidebar { left: 0 !important; }
+    /* Sidebar logo hidden in mobile - shown in header instead */
+    .sidebar-logo { display: none !important; }
+    /* Nav links style inside sidebar */
+    .sidebar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 4px !important;
+        padding: 10px !important;
+    }
+    .sidebar-nav a {
+        padding: 14px 18px !important;
+        border-radius: 10px !important;
+        font-size: 1rem !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+    /* Main content full width below header */
+    .dashboard-main {
+        margin-left: 0 !important;
+        width: 100vw !important;
+        padding: 20px 15px !important;
+        box-sizing: border-box !important;
+    }
+    .dashboard-header {
+        padding: 10px 15px !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+}
+</style>
+<style>
+/* Admin Inventory Mobile Fix */
+@media screen and (max-width: 768px) {
+    /* Header row: title + button stacked */
+    #view-inventory .dashboard-section-header,
+    #view-inventory > div:first-child {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+    #view-inventory h2 {
+        font-size: 1.4rem !important;
+    }
+    #view-inventory .btn,
+    #view-inventory button {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+    }
+    /* Make table horizontally scrollable */
+    #view-inventory .table-wrapper,
+    #view-inventory > div > div {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        width: 100% !important;
+    }
+    /* Table itself min-width so it scrolls nicely */
+    #view-inventory table {
+        min-width: 560px !important;
+        width: 100% !important;
+        font-size: 0.8rem !important;
+    }
+    #view-inventory table th,
+    #view-inventory table td {
+        padding: 10px 8px !important;
+        white-space: nowrap !important;
+    }
+    #view-inventory table img {
+        width: 50px !important;
+        height: 36px !important;
+        object-fit: cover !important;
+        border-radius: 6px !important;
+    }
+    /* Stats cards in overview - 2 column on mobile */
+    .admin-stats-grid,
+    #view-dashboard .stats-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 12px !important;
+    }
+    /* Transactions table scrollable */
+    .transactions-table,
+    #view-dashboard .table-wrapper {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    #view-dashboard table {
+        min-width: 520px !important;
+        font-size: 0.78rem !important;
+    }
+    #view-dashboard table th,
+    #view-dashboard table td {
+        padding: 10px 8px !important;
+        white-space: nowrap !important;
+    }
+    /* Customers section */
+    #view-customers table {
+        min-width: 480px !important;
+        font-size: 0.78rem !important;
+    }
+    #view-customers .table-wrapper,
+    #view-customers > div {
+        overflow-x: auto !important;
+    }
+}
+</style>
+</head> <body>      <div class="dashboard-layout">
+<!-- Mobile Dashboard Header --><div class="mobile-dash-header"><a href="index.html" style="display:flex;align-items:center;text-decoration:none;"><img src="redlogo.webp" alt="Stackly" style="height:28px;"></a><button class="dash-menu-toggle" id="dash-menu-toggle"><i class="fa-solid fa-bars"></i></button></div>
+
+
+
+         <!-- Sidebar -->         <aside class="dashboard-sidebar" id="dashboard-sidebar">             <a href="index.html" class="logo sidebar-logo" style="display: flex; align-items: center; gap: 10px;">                 <img src="redlogo.webp" alt="Budget Cars Logo" style="height: 40px;">                              </a>                          <nav class="sidebar-nav">                 <a href="#" class="active" data-target="view-dashboard"><i class="fa-solid fa-chart-line"></i> Overview</a>                 <a href="#" data-target="view-inventory"><i class="fa-solid fa-car"></i> Manage Inventory</a>                 <a href="#" data-target="view-customers"><i class="fa-solid fa-users"></i> Customers</a>                 <a href="#" data-target="view-settings"><i class="fa-solid fa-gear"></i> Settings</a>                 <a href="index.html" style="margin-top: auto;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>             </nav>         </aside>          <!-- Main Content -->         <main class="dashboard-main" id="dashboard-main">             <!-- Header -->             <header class="dashboard-header">                 <div class="dashboard-search">                     <i class="fa-solid fa-search"></i>                     <input type="text" placeholder="Search users, orders, cars...">                 </div>                                  <div class="dashboard-user">                     <div class="notification-bell">                         <i class="fa-solid fa-bell"></i>                     </div>                     <div class="user-profile">                         <img src="https://ui-avatars.com/api/?name=Admin&background=ffc107&color=000" alt="Admin Profile" id="profile-avatar">                         <div style="display: flex; flex-direction: column; line-height: 1.2;">                             <span id="profile-name">Administrator</span>                             <small id="profile-email" style="color: #ffc107; font-size: 0.75rem; font-weight: 600;">System Admin</small>                         </div>                         <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; color: var(--gray);"></i>                     </div>                 </div>             </header>              <!-- Overview View -->             <div id="view-dashboard" class="dashboard-view active-view">                 <div class="dashboard-section-header">                     <h2 id="welcome-title">Admin Overview</h2>                     <button class="btn btn-primary" id="welcome-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-plus"></i> Add Vehicle</button>                 </div>                 <p style="color: var(--gray); margin-bottom: 30px;" id="welcome-text">System status is operational. Here are today's statistics.</p>                  <!-- Stats Grid -->                 <div class="stats-grid">                     <div class="stat-card" data-aos="fade-up" data-aos-delay="100">                         <div class="stat-icon" style="background-color: rgba(40, 167, 69, 0.1); color: #28a745;">                             <i class="fa-solid fa-dollar-sign"></i>                         </div>                         <div class="stat-info">                             <h3>$1.2M</h3>                             <p>Total Revenue</p>                         </div>                     </div>                                          <div class="stat-card" data-aos="fade-up" data-aos-delay="200">                         <div class="stat-icon" style="background-color: rgba(23, 162, 184, 0.1); color: #17a2b8;">                             <i class="fa-solid fa-car"></i>                         </div>                         <div class="stat-info">                             <h3>45</h3>                             <p>Active Listings</p>                         </div>                     </div>                                          <div class="stat-card" data-aos="fade-up" data-aos-delay="300">                         <div class="stat-icon" style="background-color: rgba(255, 193, 7, 0.1); color: #ffc107;">                             <i class="fa-solid fa-users"></i>                         </div>                         <div class="stat-info">                             <h3>128</h3>                             <p>Total Users</p>                         </div>                     </div>                 </div>                  <!-- Recent Transactions -->                 <div class="dashboard-section-header" style="margin-top: 50px;" data-aos="fade-in">                     <h2>Recent Transactions</h2>                     <a href="#">View Full Report</a>                 </div>                                  <div class="admin-table-container" data-aos="fade-up">                     <table class="admin-table">                         <thead>                             <tr>                                 <th>Order ID</th>                                 <th>Customer</th>                                 <th>Vehicle</th>                                 <th>Date</th>                                 <th>Amount</th>                                 <th>Status</th>                                 <th>Action</th>                             </tr>                         </thead>                         <tbody>                             <tr>                                 <td>#TRX-9982</td>                                 <td>John Doe</td>                                 <td>2019 BMW X5</td>                                 <td>Jul 15, 2026</td>                                 <td>$45,500</td>                                 <td><span class="status-badge completed">Completed</span></td>                                 <td>                                     <button class="action-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-eye"></i></button>                                 </td>                             </tr>                             <tr>                                 <td>#TRX-9981</td>                                 <td>Sarah Smith</td>                                 <td>2020 Audi A4</td>                                 <td>Jul 14, 2026</td>                                 <td>$32,000</td>                                 <td><span class="status-badge pending">Processing</span></td>                                 <td>                                     <button class="action-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-eye"></i></button>                                 </td>                             </tr>                             <tr>                                 <td>#TRX-9980</td>                                 <td>Mike Johnson</td>                                 <td>2021 Toyota Camry</td>                                 <td>Jul 12, 2026</td>                                 <td>$24,500</td>                                 <td><span class="status-badge completed">Completed</span></td>                                 <td>                                     <button class="action-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-eye"></i></button>                                 </td>                             </tr>                         </tbody>                     </table>                 </div>             </div>              <!-- Inventory Management View -->             <div id="view-inventory" class="dashboard-view" style="display: none;">                 <div class="dashboard-section-header">                     <h2>Inventory Management</h2>                     <button class="btn btn-primary" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-plus"></i> Add New Vehicle</button>                 </div>                 <div class="admin-table-container">                     <table class="admin-table">                         <thead>                             <tr>                                 <th>Image</th>                                 <th>Vehicle Title</th>                                 <th>Category</th>                                 <th>Price</th>                                 <th>Status</th>                                 <th>Actions</th>                             </tr>                         </thead>                         <tbody>                             <tr>                                 <td><img src="images/unique_img_25.webp" alt="BMW" style="width:50px; border-radius:4px;"></td>                                 <td>2019 BMW X5 xDrive</td>                                 <td>SUV</td>                                 <td>$45,500</td>                                 <td><span class="status-badge active">Listed</span></td>                                 <td>                                     <button class="action-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-pen-to-square"></i></button>                                     <button class="action-btn" style="color: #dc3545;" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-trash"></i></button>                                 </td>                             </tr>                             <tr>                                 <td><img src="images/unique_img_26.webp" alt="Audi" style="width:50px; border-radius:4px;"></td>                                 <td>2020 Audi A4 Premium</td>                                 <td>Sedan</td>                                 <td>$32,000</td>                                 <td><span class="status-badge active">Listed</span></td>                                 <td>                                     <button class="action-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-pen-to-square"></i></button>                                     <button class="action-btn" style="color: #dc3545;" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-trash"></i></button>                                 </td>                             </tr>                         </tbody>                     </table>                 </div>             </div>              <!-- Customers View -->             <div id="view-customers" class="dashboard-view" style="display: none;">                 <div class="dashboard-section-header">                     <h2>Customer Management</h2>                 </div>                 <div class="admin-table-container">                     <table class="admin-table">                         <thead>                             <tr>                                 <th>ID</th>                                 <th>Customer Name</th>                                 <th>Email</th>                                 <th>Registration Date</th>                                 <th>Purchases</th>                                 <th>Actions</th>                             </tr>                         </thead>                         <tbody>                             <tr>                                 <td>#USR-001</td>                                 <td>John Doe</td>                                 <td>john@example.com</td>                                 <td>Jan 10, 2026</td>                                 <td>1</td>                                 <td>                                     <button class="action-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-envelope"></i></button>                                     <button class="action-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-ban"></i></button>                                 </td>                             </tr>                             <tr>                                 <td>#USR-002</td>                                 <td>Sarah Smith</td>                                 <td>sarah@example.com</td>                                 <td>Mar 22, 2026</td>                                 <td>0</td>                                 <td>                                     <button class="action-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-envelope"></i></button>                                     <button class="action-btn" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-ban"></i></button>                                 </td>                             </tr>                         </tbody>                     </table>                 </div>             </div>              <!-- Settings View -->             <div id="view-settings" class="dashboard-view" style="display: none;">                 <h2 style="font-size: 2rem; margin-bottom: 20px;" data-aos="fade-in">System Settings</h2>                                  <div style="display: flex; flex-wrap: wrap; gap: 30px;">                     <!-- General Settings Form -->                     <div style="flex: 1; min-width: 300px; background-color: var(--dark-alt); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--border);" data-aos="fade-up" data-aos-delay="100">                         <h3 style="margin-bottom: 20px; font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 10px;">General Configuration</h3>                         <form onsubmit="event.preventDefault(); alert('System settings updated!');">                             <div style="margin-bottom: 20px;">                                 <label style="display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--gray);">Dealership Name</label>                                 <input type="text" value="Budget Cars" style="width: 100%; padding: 12px; background-color: var(--dark); border: 1px solid var(--border); color: var(--white); border-radius: var(--radius-sm);">                             </div>                                                          <div style="margin-bottom: 20px;">                                 <label style="display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--gray);">Contact Email</label>                                 <input type="email" value="info@stackly.com" style="width: 100%; padding: 12px; background-color: var(--dark); border: 1px solid var(--border); color: var(--white); border-radius: var(--radius-sm);">                             </div>                              <div style="margin-bottom: 20px;">                                 <label style="display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--gray);">Support Phone Number</label>                                 <input type="tel" value="+91 74880 99999" style="width: 100%; padding: 12px; background-color: var(--dark); border: 1px solid var(--border); color: var(--white); border-radius: var(--radius-sm);">                             </div>                              <div style="margin-bottom: 25px;">                                 <label style="display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--gray);">Business Address</label>                                 <textarea rows="3" style="width: 100%; padding: 12px; background-color: var(--dark); border: 1px solid var(--border); color: var(--white); border-radius: var(--radius-sm); font-family: var(--font-body);">MMR Complex, Salem - 636 003, Tamil Nadu, India</textarea>                             </div>                                                          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;" onclick="window.location.href='404.html'; return false;">Save Configuration</button>                         </form>                     </div>                      <!-- System Toggles & Admin Controls -->                     <div style="flex: 1; min-width: 300px; max-width: 450px; display: flex; flex-direction: column; gap: 30px;">                                                  <!-- System Toggles -->                         <div style="background-color: var(--dark-alt); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--border);" data-aos="fade-up" data-aos-delay="200">                             <h3 style="margin-bottom: 20px; font-size: 1.2rem;">Site Controls</h3>                                                          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border);">                                 <div>                                     <p style="font-weight: 500;">Enable User Registrations</p>                                     <p style="font-size: 0.8rem; color: var(--gray);">Allow new users to sign up.</p>                                 </div>                                 <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer;">                             </div>                                                          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--border);">                                 <div>                                     <p style="font-weight: 500;">Maintenance Mode</p>                                     <p style="font-size: 0.8rem; color: var(--gray);">Take the site offline for updates.</p>                                 </div>                                 <input type="checkbox" style="width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer;">                             </div>                                                          <div style="display: flex; justify-content: space-between; align-items: center;">                                 <div>                                     <p style="font-weight: 500;">Automated Backup</p>                                     <p style="font-size: 0.8rem; color: var(--gray);">Daily database backups.</p>                                 </div>                                 <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer;">                             </div>                         </div>                          <!-- Danger Zone -->                         <div style="background-color: rgba(220, 53, 69, 0.05); padding: 30px; border-radius: var(--radius-md); border: 1px solid rgba(220, 53, 69, 0.3);" data-aos="fade-up" data-aos-delay="300">                             <h3 style="margin-bottom: 15px; font-size: 1.2rem; color: #dc3545;">Danger Zone</h3>                             <p style="font-size: 0.9rem; color: var(--gray); margin-bottom: 20px;">Critical system actions. Ensure you have proper authorization.</p>                                                          <div style="display: flex; flex-direction: column; gap: 15px;">                                 <button class="btn btn-outline" style="border-color: #ffc107; color: #ffc107;" onmouseover="this.style.backgroundColor='#ffc107'; this.style.color='#000';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#ffc107';" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-broom"></i> Clear System Cache</button>                                 <button class="btn btn-outline" style="border-color: #dc3545; color: #dc3545;" onmouseover="this.style.backgroundColor='#dc3545'; this.style.color='#fff';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='#dc3545';" onclick="window.location.href='404.html'; return false;"><i class="fa-solid fa-triangle-exclamation"></i> Factory Reset Database</button>                             </div>                         </div>                     </div>                 </div>             </div>          </main>     </div>      <!-- GSAP Core -->     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>          <!-- AOS Library -->     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>          <!-- Custom JS -->     <script src="script.js"></script> 
+<script>
+(function() {
+    function initDashMenu() {
+        var btn = document.getElementById('dash-menu-toggle');
+        var sidebar = document.getElementById('dashboard-sidebar');
+        if (!btn || !sidebar) return;
+        
+        // Remove any existing listeners by cloning
+        var newBtn = btn.cloneNode(true);
+        btn.parentNode.replaceChild(newBtn, btn);
+        btn = newBtn;
+
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            var isOpen = sidebar.classList.toggle('show-sidebar');
+            var icon = btn.querySelector('i');
+            if (isOpen) {
+                if(icon) { icon.className = 'fa-solid fa-xmark'; }
+                document.body.style.overflow = 'hidden';
+            } else {
+                if(icon) { icon.className = 'fa-solid fa-bars'; }
+                document.body.style.overflow = '';
+            }
+        }, true);
+
+        sidebar.querySelectorAll('.sidebar-nav a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                sidebar.classList.remove('show-sidebar');
+                var icon = btn.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-bars';
+                document.body.style.overflow = '';
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (sidebar.classList.contains('show-sidebar') &&
+                !sidebar.contains(e.target) &&
+                !btn.contains(e.target)) {
+                sidebar.classList.remove('show-sidebar');
+                var icon = btn.querySelector('i');
+                if (icon) icon.className = 'fa-solid fa-bars';
+                document.body.style.overflow = '';
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initDashMenu);
+    } else {
+        initDashMenu();
+    }
+})();
+</script>
+</body> </html>  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
